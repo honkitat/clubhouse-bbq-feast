@@ -9,6 +9,23 @@
 <meta property="og:description" content="2 January · 6:00 PM · Coronation Clubhouse · 12 人 BBQ 盛宴">
 <meta property="og:image" content="https://honkitat.github.io/clubhouse-bbq-feast/images/og.jpg">
 <meta name="theme-color" content="#0a0814">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://honkitat.github.io/clubhouse-bbq-feast/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "The Wizarding Feast · 魔法燒烤盛宴",
+  "startDate": "2027-01-02T18:00:00+08:00",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {"@type": "Place", "name": "Coronation Clubhouse"},
+  "description": "12 人 BBQ 盛宴 · 16 道菜 · 新界章魚一夜干到 M4 牛扒",
+  "image": ["https://honkitat.github.io/clubhouse-bbq-feast/images/og.jpg"]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0814' stroke='%23d4af37' stroke-width='2'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23d4af37'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -357,12 +374,62 @@ body[data-house] .hero h1{text-shadow:0 0 60px var(--house), 0 3px 0 rgba(0,0,0,
 .sort-actions{text-align:center; margin-top:26px}
 #sortBtn{font-size:13.5px}
 
+
+/* ---------- polish pass ---------- */
+html{scrollbar-color:#8c6a22 #0b0916; scrollbar-width:thin}
+::-webkit-scrollbar{width:10px; height:10px}
+::-webkit-scrollbar-track{background:#0b0916}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#c9a34a,#6d5220); border-radius:6px; border:2px solid #0b0916}
+.hero-actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px}
+.hero-actions .hero-cta{margin-top:0}
+.hero-cta.ghost{background:rgba(255,255,255,.03); box-shadow:none; border-color:rgba(212,175,55,.4); color:#e8d8ae}
+.hero-cta.ghost:hover{background:rgba(212,175,55,.16)}
+.houses-label{margin:30px 0 0; font-family:var(--caps); font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:#a89a7d}
+footer .credits summary{font-size:11.5px; letter-spacing:.18em; color:#c9b78d; padding:12px; border:1px solid rgba(212,175,55,.22); border-radius:2px; display:inline-block; margin:6px auto 0; transition:.25s}
+footer .credits summary:hover,footer .credits summary:focus-visible{color:#fff3d4; border-color:rgba(212,175,55,.6)}
+footer .credits{font-size:12.5px; color:#9a8f79}
+footer .credits ol{margin-top:16px}
+footer .credits a{color:#c7b183}
+
+#tipsBtn{position:fixed; right:18px; bottom:78px; z-index:70; width:40px; height:40px; border-radius:50%; cursor:pointer;
+  border:1px solid rgba(212,175,55,.45); background:rgba(8,6,16,.82); color:#e9d9ad; font-family:var(--caps); font-size:15px;
+  box-shadow:0 0 20px -8px rgba(212,175,55,.7); transition:.3s; backdrop-filter:blur(6px)}
+#tipsBtn:hover{transform:translateY(-2px); color:#fff6dd; border-color:rgba(212,175,55,.9)}
+.tips-panel{position:fixed; right:18px; bottom:128px; z-index:71; width:min(348px,calc(100vw - 36px)); padding:20px 22px;
+  border:1px solid rgba(212,175,55,.45); border-radius:3px; background:linear-gradient(160deg,#16122a,#0c0a18 70%);
+  box-shadow:0 30px 60px -20px #000, 0 0 50px -20px rgba(212,175,55,.6);
+  opacity:0; transform:translateY(10px) scale(.97); pointer-events:none; transition:.3s cubic-bezier(.2,.8,.3,1)}
+.tips-panel.open{opacity:1; transform:none; pointer-events:auto}
+.tips-panel h4{margin:0 0 10px; font-family:var(--zh); font-size:14.5px; letter-spacing:.1em; color:#f6e3b0}
+.tips-panel ul{margin:0; padding-left:18px; font-family:var(--zh); font-size:14px; line-height:1.9; color:#e0d5bb}
+.tips-close{position:absolute; top:8px; right:10px; width:26px; height:26px; border-radius:50%; border:1px solid rgba(212,175,55,.35);
+  background:rgba(0,0,0,.3); color:#e6d5a7; font-size:12px; cursor:pointer; line-height:1}
+.tips-close:hover{background:rgba(212,175,55,.25)}
+.tips-panel li{margin-bottom:4px}
+kbd{font-family:var(--caps); font-size:11px; padding:1px 6px; border:1px solid rgba(212,175,55,.45); border-radius:3px; background:rgba(212,175,55,.12); color:#f3e2b4}
+@media (max-width:640px){
+  #tipsBtn{bottom:74px; width:36px; height:36px}
+  .tips-panel{right:12px; bottom:120px}
+}
+
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important; transition:none !important}
   .reveal{opacity:1; transform:none}
 }
 @media (max-width:640px){
   body{font-size:17px}
+  .hero{padding:66px 16px 22px}
+  .hero .eyebrow{display:none}
+  .crest{width:62px; height:62px; margin-bottom:12px}
+  .hero h1{font-size:clamp(30px,8.6vw,44px)}
+  .zh-title{font-size:clamp(24px,6.4vw,32px); letter-spacing:.18em; text-indent:.18em; margin-top:8px}
+  .zh-title small{font-size:11.5px; letter-spacing:.14em; margin-top:8px}
+  .divider{margin-top:16px}
+  .plaque{gap:8px 16px; padding:14px 18px; margin-top:16px}
+  .plaque b{font-size:16px; margin-top:3px}
+  .countdown{margin-top:14px; font-size:11.5px}
+  .hero-actions{gap:8px; margin-top:18px}
+  .hero-cta{padding:11px 20px; font-size:13.5px}
   .plaque{padding:14px 20px; gap:10px 20px}
   .card .zh{font-size:18.5px}
   .card .en{font-size:12.5px; letter-spacing:.05em}
@@ -406,7 +473,10 @@ body[data-house] .hero h1{text-shadow:0 0 60px var(--house), 0 3px 0 rgba(0,0,0,
     <div>Dishes<b>16 道</b></div>
   </div>
   <p class="countdown" id="countdown"></p>
-  <a class="hero-cta" href="#s1">睇菜單 · See the Menu</a>
+  <div class="hero-actions">
+    <a class="hero-cta" href="#sorting">睇菜單 · See the Menu</a>
+    <button class="hero-cta ghost" id="shareBtn" type="button">分享 · Share</button>
+  </div>
   <svg class="castle" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
       <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
@@ -458,6 +528,7 @@ body[data-house] .hero h1{text-shadow:0 0 60px var(--house), 0 3px 0 rgba(0,0,0,
 <footer>
   <p class="bless">2027.01.02 · 6:00 PM · 開爐</p>
   <p class="bless-sub">Coronation Clubhouse · 12 Wizards</p>
+  <p class="houses-label">揀學院主題 · House theme</p>
   <div class="houses" id="houses" aria-label="學院主題">
     <button class="house" data-house="gryff" style="color:#efc76a">Gryffindor</button>
     <button class="house" data-house="slyth" style="color:#9fdcb4">Slytherin</button>
@@ -465,7 +536,7 @@ body[data-house] .hero h1{text-shadow:0 0 60px var(--house), 0 3px 0 rgba(0,0,0,
     <button class="house" data-house="huffle" style="color:#f3dc85">Hufflepuff</button>
   </div>
   <details class="credits">
-    <summary>Photo credits</summary>
+    <summary>Photo credits · 圖片來源</summary>
     <p style="text-align:center;margin:6px 0 0;color:#7d7566">Dish photographs are Creative Commons / public-domain works sourced from Wikimedia Commons. Click any card for its author and licence.</p>
     <ol id="credits"></ol>
   </details>
@@ -490,10 +561,24 @@ body[data-house] .hero h1{text-shadow:0 0 60px var(--house), 0 3px 0 rgba(0,0,0,
   </div>
 </div>
 
-<button id="snitch" aria-label="回到頂部"><span>⚡</span></button>
+<button id="snitch" aria-label="回到頂部" title="回到頂部"><span>⚡</span></button>
+
+<button id="tipsBtn" aria-label="魔法小秘技" title="魔法小秘技">?</button>
+<div class="tips-panel" id="tipsPanel" role="dialog" aria-label="魔法小秘技" aria-hidden="true">
+  <button class="tips-close" id="tipsClose" aria-label="關閉">✕</button>
+  <h4>魔法小秘技 · Secret Tricks</h4>
+  <ul>
+    <li><b>Lumos</b> — 點頂部盾徽，或按 <kbd>L</kbd>，全場亮燈</li>
+    <li><b>Golden Snitch</b> — 撞到飛過嘅金球，隨機開一道菜</li>
+    <li><b>Expecto Patronum</b> — 連點標題 5 下</li>
+    <li><b>House Theme</b> — 頁尾揀學院換主色</li>
+    <li><b>分院帽</b> — 按「重新分院」再分 12 位巫師</li>
+    <li><b>鍵盤</b> — <kbd>←</kbd> <kbd>→</kbd> 轉菜、<kbd>Esc</kbd> 關閉</li>
+  </ul>
+</div>
 
 <script>
-const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-Up Bites", "rune": "✦"}, {"id": "s2", "zh": "鮮味海鮮四重奏", "en": "Seafood, Four Ways", "rune": "❖"}, {"id": "s3", "zh": "主廚肉食盛宴", "en": "The Meat Line-Up", "rune": "☽"}, {"id": "s4", "zh": "精選爆汁串燒", "en": "Skewer Corner", "rune": "✧"}, {"id": "s5", "zh": "田園時蔬與解膩燒果", "en": "Greens & Something Sweet", "rune": "❦"}, {"id": "s6", "zh": "主食", "en": "Bread & Carbs", "rune": "✷"}], "dishes": [{"id": "squid", "section": "s1", "badge": "招牌 SIGNATURE", "zh": "炭烤日本超巨大魷魚一夜干", "en": "Charcoal-Grilled Giant Squid, One-Night Dried", "lore": "The Giant Squid's Last Stand", "desc": "巨型魷魚用鹽水醃過，再一夜風乾，鮮味更濃。炭火直燒至外層微焦起泡，肉質依然彈牙，最香是薄翅邊位。", "img": "images/squid.jpg", "credit": {"author": "t-mizo", "license": "CC BY", "url": "https://www.flickr.com/photos/47626742@N07/8212526037"}}, {"id": "mirin", "section": "s1", "badge": "迎賓 WELCOME", "zh": "炙燒日式味醂魚乾", "en": "Mirin-Glazed Seared Fish Jerky", "lore": "Golden Snitch Glaze", "desc": "味醂、醬油、糖慢火收成亮汁，刷上風乾魚身後猛火炙燒。糖分焦化成琥珀色脆邊，甜鹹交錯，超適合佐酒。", "img": "images/mirin.jpg", "credit": {"author": "DanaTentis", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_plated_salmon_fillet.jpg"}}, {"id": "scallop", "section": "s2", "badge": "主廚 CHEF'S CHOICE", "zh": "雙色芝士焗元貝", "en": "Double-Cheese Baked Scallops", "lore": "Scallops from the Black Lake", "desc": "半殼元貝鋪上兩款芝士，焗至邊位金黃、中間半融。貝汁鎖在殼內，一挖就拉絲，鮮甜加奶香一次過。", "img": "images/scallop.jpg", "credit": {"author": "dbgg1979", "license": "CC BY", "url": "https://www.flickr.com/photos/11538141@N08/3493292719"}}, {"id": "razorclam", "section": "s2", "badge": "主廚 CHEF'S CHOICE", "zh": "金蒜牛油烤蟶子皇", "en": "Razor Clams with Crispy Garlic Butter", "lore": "Razor-Claw Clams", "desc": "蟶子皇開殼留肉，鋪上炸蒜與牛油，炭火快烤至殼邊冒泡。蒜香先到，蟶肉爽脆帶海水甜，火候差一分就老。", "img": "images/razorclam.jpg", "credit": {"author": "rjw1", "license": "CC BY-SA", "url": "https://www.flickr.com/photos/48524258@N00/2314626712"}}, {"id": "surfclam", "section": "s2", "badge": "鮮味 FROM THE SEA", "zh": "香蒜牛油燒北寄貝", "en": "Garlic Butter Grilled Surf Clam", "lore": "Hufflepuff's Butter Clams", "desc": "北寄貝厚切，用蒜蓉牛油慢慢燒，貝邊微卷就離火。入口先是牛油蒜香，然後是北寄貝的爽滑與淡淡甘味。", "img": "images/surfclam.jpg", "credit": {"author": "Daderot", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_littleneck_clams_-_Cambridge,_MA.jpg"}}, {"id": "prawn", "section": "s2", "badge": "招牌 SIGNATURE", "zh": "金沙鹹蛋黃珍寶黑虎蝦", "en": "Salted Egg Yolk Tiger Prawns", "lore": "Dragon-Egg Prawns", "desc": "珍寶黑虎蝦先炸後炒，裹滿鹹蛋黃金沙，起鑊前撒少許辣椒碎。蝦殼香脆、蝦肉彈牙，鹹香留在指尖。", "img": "images/prawn.jpg", "credit": {"author": "Anagoria", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:20190908_130127_Shrimp_Dish_in_a_Restaurant_in_SheXian,_Hebei,_China_anagoria.jpg"}}, {"id": "steak", "section": "s3", "badge": "重頭戲 MAIN EVENT", "zh": "慢煮逆煎澳洲 M4 牛扒（2kg）", "en": "Reverse-Seared Australian M4 Steak · 2kg", "lore": "The Half-Giant's 2kg Steak", "desc": "原塊澳洲 M4 和牛低溫慢煮，再高溫逆煎封面上色，靜置後切厚件。外層焦香、裡面粉嫩，肉汁在切面慢慢滲出。", "img": "images/steak.jpg", "credit": {"author": "PattayaPatrol", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:DFC_6340_Juicy_medium-rare_steak_with_crispy_potato_cubes_scrambled_eggs_and_a_charred_tomato_-_a_hearty_Pattaya_breakfast_plate.jpg"}}, {"id": "porkneck", "section": "s3", "badge": "炭火 CHARCOAL", "zh": "泰式椒鹽爽口豬頸肉", "en": "Thai Salt & Pepper Grilled Pork Neck", "lore": "Thai-Charmed Pork Neck", "desc": "豬頸肉厚切，用泰式椒鹽醃透，炭火烤至油脂滴落、邊位焦脆。一咬爽脆，椒鹽香與油脂甘香同時爆開。", "img": "images/porkneck.jpg", "credit": {"author": "Peachyeung316", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_Pork_neck_meat_with_sweet_spicy_sauce.jpg"}}, {"id": "wings", "section": "s3", "badge": "人氣 FAVOURITE", "zh": "三色風味雞中翼", "en": "Three-Flavour Chicken Mid-Wings", "lore": "Three Broomsticks Wings", "desc": "雞中翼三種口味：蜜糖醬油、香辣孜然、香草檸檬。同一爐火烤出三種色，皮脆肉嫩，12 人各取所好。", "img": "images/wings.jpg", "credit": {"author": "Emilian Robert Vicol from Com. Balanesti, Romania", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Barbecue-Chicken-Wings_13264-480x360_(4791356615).jpg"}}, {"id": "sausage", "section": "s3", "badge": "炭火 CHARCOAL", "zh": "炭烤台灣墨魚汁香腸", "en": "Charcoal-Grilled Taiwanese Squid-Ink Sausage", "lore": "Sausage of the Dark Arts", "desc": "台灣香腸加入墨魚汁，烏黑油亮，炭烤後腸衣微裂。咬開先是海味，再來豬肉甜香與淡淡蒜味，配酒一流。", "img": "images/sausage.jpg", "credit": {"author": "bryan... from Taipei, Taiwan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%AB%98%E7%B2%B1%E9%A6%99%E8%85%B8,_%E5%A4%A7%E9%9A%B1%E9%85%92%E9%A3%9F,_%E5%8F%B0%E5%8C%97_(15580365865).jpg"}}, {"id": "meatballs", "section": "s4", "badge": "串燒 SKEWER", "zh": "精選雜錦丸", "en": "Assorted Meatball & Fishball Skewers", "lore": "Cauldron Balls", "desc": "牛丸、墨魚丸、貢丸等幾款串成雜錦，炭火慢烤至表面金黃。每串口感都不同，是爐邊最熱鬧的一味。", "img": "images/meatballs.jpg", "credit": {"author": "Revelpatiogrill", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Cajun_Meatballs_in_Peach_BBQ_Sauce_at_The_Revel_Patio_Grill.jpg"}}, {"id": "zucchini", "section": "s5", "badge": "田園 GARDEN", "zh": "香草海鹽炭烤翠玉瓜", "en": "Charcoal-Grilled Courgette with Herbs & Sea Salt", "lore": "Herbology Courgette", "desc": "翠玉瓜厚切，刷橄欖油、撒海鹽與乾香草，炭火烤至兩面出現格紋。外微焦、內多汁，清甜帶香草味，解膩最好。", "img": "images/zucchini.jpg", "credit": {"author": "Jeremy Keith", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_zucchini.jpg"}}, {"id": "enoki", "section": "s5", "badge": "田園 GARDEN", "zh": "蒜蓉牛油錫紙焗金菇", "en": "Foil-Baked Enoki with Garlic Butter", "lore": "Pensieve Enoki", "desc": "金菇鋪上蒜蓉牛油，用錫紙包好直入炭火，燜至軟身吸盡汁水。打開錫紙一刻香氣四散，條條入味。", "img": "images/enoki.jpg", "credit": {"author": "pelican from Tokyo, Japan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Saute_of_enokidake_mushrooms_(5273052177).jpg"}}, {"id": "pineapple", "section": "s5", "badge": "甜果 SWEET", "zh": "蜜糖燒菠蘿", "en": "Honey-Glazed Grilled Pineapple", "lore": "Honeydukes Pineapple", "desc": "菠蘿厚切，掃蜜糖後炭火慢燒，糖分焦化成薄脆糖衣。熱食酸甜多汁，是盛宴收尾的清口之選。", "img": "images/pineapple.jpg", "credit": {"author": "Zainakil", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Assorted_Indian_Barbecue.jpg"}}, {"id": "flatbread", "section": "s6", "badge": "主食 STAPLE", "zh": "黑松露野菌意式長薄餅", "en": "Black Truffle & Wild Mushroom Flatbread", "lore": "Chamber of Mushrooms", "desc": "長形薄餅底薄脆，鋪野菌、芝士與黑松露醬，出爐後再刨少許松露。菌香濃郁而不膩，切件分享最方便。", "img": "images/flatbread.jpg", "credit": {"author": "Jen Arrr", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Chorizo_Mushroom_flatbread_pizza_(7061998477).jpg"}}, {"id": "garlicbread", "section": "s6", "badge": "主食 STAPLE", "zh": "馬來西亞香脆法式蒜蓉包", "en": "Malaysian-Style Crispy Garlic Baguette", "lore": "Great Hall Baguette", "desc": "法包厚切，抹上蒜蓉牛油焗至金黃香脆。外脆內軟，蒜香夠而不搶，正好蘸盡滿桌燒烤的肉汁。", "img": "images/garlicbread.jpg", "credit": {"author": "4028mdk09", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Knoblauchbaguette_August_2012.JPG"}}]};
+const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-Up Bites", "rune": "✦"}, {"id": "s2", "zh": "鮮味海鮮四重奏", "en": "Seafood, Four Ways", "rune": "❖"}, {"id": "s3", "zh": "主廚肉食盛宴", "en": "The Meat Line-Up", "rune": "☽"}, {"id": "s4", "zh": "精選爆汁串燒", "en": "Skewer Corner", "rune": "✧"}, {"id": "s5", "zh": "田園時蔬與解膩燒果", "en": "Greens & Something Sweet", "rune": "❦"}, {"id": "s6", "zh": "主食", "en": "Bread & Carbs", "rune": "✷"}], "dishes": [{"id": "squid", "section": "s1", "badge": "招牌 SIGNATURE", "zh": "炭烤日本超巨大魷魚一夜干", "en": "Charcoal-Grilled Giant Squid, One-Night Dried", "lore": "The Giant Squid's Last Stand", "desc": "巨型魷魚用鹽水醃過，再一夜風乾，鮮味更濃。炭火直燒至外層微焦起泡，肉質依然彈牙，最香是薄翅邊位。", "img": "images/squid.jpg", "credit": {"author": "t-mizo", "license": "CC BY", "url": "https://www.flickr.com/photos/47626742@N07/8212526037"}}, {"id": "mirin", "section": "s1", "badge": "開場 OPENER", "zh": "炙燒日式味醂魚乾", "en": "Mirin-Glazed Seared Fish Fillet", "lore": "Golden Snitch Glaze", "desc": "味醂、醬油、糖慢火收成亮汁，刷上風乾魚身後猛火炙燒。糖分焦化成琥珀色脆邊，甜鹹交錯，超適合佐酒。", "img": "images/mirin.jpg", "credit": {"author": "DanaTentis", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_plated_salmon_fillet.jpg"}}, {"id": "scallop", "section": "s2", "badge": "主廚 CHEF'S CHOICE", "zh": "雙色芝士焗元貝", "en": "Double-Cheese Baked Scallops", "lore": "Scallops from the Black Lake", "desc": "半殼元貝鋪上兩款芝士，焗至邊位金黃、中間半融。貝汁鎖在殼內，一挖就拉絲，鮮甜加奶香一次過。", "img": "images/scallop.jpg", "credit": {"author": "dbgg1979", "license": "CC BY", "url": "https://www.flickr.com/photos/11538141@N08/3493292719"}}, {"id": "razorclam", "section": "s2", "badge": "主廚 CHEF'S CHOICE", "zh": "金蒜牛油烤蟶子皇", "en": "Razor Clams with Crispy Garlic Butter", "lore": "Razor-Claw Clams", "desc": "蟶子皇開殼留肉，鋪上炸蒜與牛油，炭火快烤至殼邊冒泡。蒜香先到，蟶肉爽脆帶海水甜，火候差一分就老。", "img": "images/razorclam.jpg", "credit": {"author": "rjw1", "license": "CC BY-SA", "url": "https://www.flickr.com/photos/48524258@N00/2314626712"}}, {"id": "surfclam", "section": "s2", "badge": "鮮味 FROM THE SEA", "zh": "香蒜牛油燒北寄貝", "en": "Garlic Butter Grilled Surf Clam", "lore": "Hufflepuff's Butter Clams", "desc": "北寄貝厚切，用蒜蓉牛油慢慢燒，貝邊微卷就離火。入口先是牛油蒜香，然後是北寄貝的爽滑與淡淡甘味。", "img": "images/surfclam.jpg", "credit": {"author": "Daderot", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_littleneck_clams_-_Cambridge,_MA.jpg"}}, {"id": "prawn", "section": "s2", "badge": "招牌 SIGNATURE", "zh": "金沙鹹蛋黃珍寶黑虎蝦", "en": "Salted Egg Yolk Tiger Prawns", "lore": "Dragon-Egg Prawns", "desc": "珍寶黑虎蝦先炸後炒，裹滿鹹蛋黃金沙，起鑊前撒少許辣椒碎。蝦殼香脆、蝦肉彈牙，鹹香留在指尖。", "img": "images/prawn.jpg", "credit": {"author": "Anagoria", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:20190908_130127_Shrimp_Dish_in_a_Restaurant_in_SheXian,_Hebei,_China_anagoria.jpg"}}, {"id": "steak", "section": "s3", "badge": "重頭戲 MAIN EVENT", "zh": "慢煮逆煎澳洲 M4 牛扒（2kg）", "en": "Reverse-Seared Australian M4 Steak · 2kg", "lore": "The Half-Giant's 2kg Steak", "desc": "原塊澳洲 M4 和牛低溫慢煮，再高溫逆煎封面上色，靜置後切厚件。外層焦香、裡面粉嫩，肉汁在切面慢慢滲出。", "img": "images/steak.jpg", "credit": {"author": "PattayaPatrol", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:DFC_6340_Juicy_medium-rare_steak_with_crispy_potato_cubes_scrambled_eggs_and_a_charred_tomato_-_a_hearty_Pattaya_breakfast_plate.jpg"}}, {"id": "porkneck", "section": "s3", "badge": "炭火 CHARCOAL", "zh": "泰式椒鹽爽口豬頸肉", "en": "Thai Salt & Pepper Grilled Pork Neck", "lore": "Thai-Charmed Pork Neck", "desc": "豬頸肉厚切，用泰式椒鹽醃透，炭火烤至油脂滴落、邊位焦脆。一咬爽脆，椒鹽香與油脂甘香同時爆開。", "img": "images/porkneck.jpg", "credit": {"author": "Peachyeung316", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_Pork_neck_meat_with_sweet_spicy_sauce.jpg"}}, {"id": "wings", "section": "s3", "badge": "人氣 FAVOURITE", "zh": "三色風味雞中翼", "en": "Three-Flavour Chicken Mid-Wings", "lore": "Three Broomsticks Wings", "desc": "雞中翼三種口味：蜜糖醬油、香辣孜然、香草檸檬。同一爐火烤出三種色，皮脆肉嫩，12 人各取所好。", "img": "images/wings.jpg", "credit": {"author": "Emilian Robert Vicol from Com. Balanesti, Romania", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Barbecue-Chicken-Wings_13264-480x360_(4791356615).jpg"}}, {"id": "sausage", "section": "s3", "badge": "炭火 CHARCOAL", "zh": "炭烤台灣墨魚汁香腸", "en": "Charcoal-Grilled Taiwanese Squid-Ink Sausage", "lore": "Sausage of the Dark Arts", "desc": "台灣香腸加入墨魚汁，烏黑油亮，炭烤後腸衣微裂。咬開先是海味，再來豬肉甜香與淡淡蒜味，配酒一流。", "img": "images/sausage.jpg", "credit": {"author": "bryan... from Taipei, Taiwan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%AB%98%E7%B2%B1%E9%A6%99%E8%85%B8,_%E5%A4%A7%E9%9A%B1%E9%85%92%E9%A3%9F,_%E5%8F%B0%E5%8C%97_(15580365865).jpg"}}, {"id": "meatballs", "section": "s4", "badge": "串燒 SKEWER", "zh": "精選雜錦丸", "en": "Assorted Meatball & Fishball Skewers", "lore": "Cauldron Balls", "desc": "牛丸、墨魚丸、貢丸等幾款串成雜錦，炭火慢烤至表面金黃。每串口感都不同，是爐邊最熱鬧的一味。", "img": "images/meatballs.jpg", "credit": {"author": "Revelpatiogrill", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Cajun_Meatballs_in_Peach_BBQ_Sauce_at_The_Revel_Patio_Grill.jpg"}}, {"id": "zucchini", "section": "s5", "badge": "田園 GARDEN", "zh": "香草海鹽炭烤翠玉瓜", "en": "Charcoal-Grilled Courgette with Herbs & Sea Salt", "lore": "Herbology Courgette", "desc": "翠玉瓜厚切，刷橄欖油、撒海鹽與乾香草，炭火烤至兩面出現格紋。外微焦、內多汁，清甜帶香草味，解膩最好。", "img": "images/zucchini.jpg", "credit": {"author": "Jeremy Keith", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_zucchini.jpg"}}, {"id": "enoki", "section": "s5", "badge": "田園 GARDEN", "zh": "蒜蓉牛油錫紙焗金菇", "en": "Foil-Baked Enoki with Garlic Butter", "lore": "Pensieve Enoki", "desc": "金菇鋪上蒜蓉牛油，用錫紙包好直入炭火，燜至軟身吸盡汁水。打開錫紙一刻香氣四散，條條入味。", "img": "images/enoki.jpg", "credit": {"author": "pelican from Tokyo, Japan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Saute_of_enokidake_mushrooms_(5273052177).jpg"}}, {"id": "pineapple", "section": "s5", "badge": "甜果 SWEET", "zh": "蜜糖燒菠蘿", "en": "Honey-Glazed Grilled Pineapple", "lore": "Honeydukes Pineapple", "desc": "菠蘿厚切，掃蜜糖後炭火慢燒，糖分焦化成薄脆糖衣。熱食酸甜多汁，是盛宴收尾的清口之選。", "img": "images/pineapple.jpg", "credit": {"author": "Zainakil", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Assorted_Indian_Barbecue.jpg"}}, {"id": "flatbread", "section": "s6", "badge": "主食 STAPLE", "zh": "黑松露野菌意式長薄餅", "en": "Black Truffle & Wild Mushroom Flatbread", "lore": "Chamber of Mushrooms", "desc": "長形薄餅底薄脆，鋪野菌、芝士與黑松露醬，出爐後再刨少許松露。菌香濃郁而不膩，切件分享最方便。", "img": "images/flatbread.jpg", "credit": {"author": "Jen Arrr", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Chorizo_Mushroom_flatbread_pizza_(7061998477).jpg"}}, {"id": "garlicbread", "section": "s6", "badge": "主食 STAPLE", "zh": "馬來西亞香脆法式蒜蓉包", "en": "Malaysian-Style Crispy Garlic Baguette", "lore": "Great Hall Baguette", "desc": "法包厚切，抹上蒜蓉牛油焗至金黃香脆。外脆內軟，蒜香夠而不搶，正好蘸盡滿桌燒烤的肉汁。", "img": "images/garlicbread.jpg", "credit": {"author": "4028mdk09", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Knoblauchbaguette_August_2012.JPG"}}]};
 </script>
 <script>
 (function () {
@@ -849,7 +934,7 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
           '<div class="zh">' + d.zh + '</div>' +
           '<div class="en">' + d.en + '</div>' +
           '<div class="lore">' + d.lore + '</div>' +
-          '<div class="more">查看 · View ↗</div>' +
+          '<div class="more">查看 · View →</div>' +
         '</div>';
       card.addEventListener('click', () => {
         const r = card.getBoundingClientRect();
@@ -1002,6 +1087,7 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
   const crest = document.getElementById('crest');
   function toggleLumos() {
     const on = document.body.classList.toggle('lumos');
+    try { localStorage.setItem('bbq_lumos', on ? '1' : '0'); } catch (e) {}
     if (crest) crest.classList.toggle('lit', on);
     if (!reduce) FX.burst(window.innerWidth / 2, 120, on ? 30 : 14, 4.2);
   }
@@ -1102,6 +1188,72 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
     });
   })();
 
+  /* ---------------- share ---------------- */
+  const shareBtn = document.getElementById('shareBtn');
+  if (shareBtn) shareBtn.addEventListener('click', async () => {
+    const data = { title: 'The Wizarding Feast · 魔法燒烤盛宴', text: '2 Jan 2027 · 6:00 PM · Coronation Clubhouse', url: location.href.split('?')[0] };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+    } catch (e) { /* fall through to copy */ }
+    try {
+      await navigator.clipboard.writeText(data.url);
+      toast('已複製連結 · Link copied');
+    } catch (e) {
+      toast('https://honkitat.github.io/clubhouse-bbq-feast/');
+    }
+    if (!reduce) {
+      const r = shareBtn.getBoundingClientRect();
+      FX.burst(r.left + r.width / 2, r.top + r.height / 2, 16, 3.2);
+    }
+  });
+
+  function toast(msg) {
+    let el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:120;padding:10px 20px;border-radius:2px;' +
+        'border:1px solid rgba(212,175,55,.6);background:rgba(10,8,20,.92);color:#f7e7bd;font-family:var(--zh);font-size:13.5px;' +
+        'letter-spacing:.08em;box-shadow:0 0 30px -10px rgba(212,175,55,.8);opacity:0;transition:opacity .3s;pointer-events:none';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.opacity = '1';
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.opacity = '0'; }, 2200);
+  }
+
+  /* ---------------- tips panel ---------------- */
+  const tipsBtn = document.getElementById('tipsBtn');
+  const tipsPanel = document.getElementById('tipsPanel');
+  if (tipsBtn && tipsPanel) {
+    const toggle = (on) => {
+      const open = on === undefined ? !tipsPanel.classList.contains('open') : on;
+      tipsPanel.classList.toggle('open', open);
+      tipsPanel.setAttribute('aria-hidden', String(!open));
+    };
+    tipsBtn.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+    const tipsClose = document.getElementById('tipsClose');
+    if (tipsClose) tipsClose.addEventListener('click', () => toggle(false));
+    document.addEventListener('click', e => {
+      if (tipsPanel.classList.contains('open') && !tipsPanel.contains(e.target) && e.target !== tipsBtn) toggle(false);
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  }
+
+  /* ---------------- restore preferences ---------------- */
+  try {
+    const savedHouse = localStorage.getItem('bbq_house');
+    if (savedHouse) {
+      document.body.dataset.house = savedHouse;
+      document.querySelectorAll('.house').forEach(b => b.classList.toggle('on', b.dataset.house === savedHouse));
+    }
+    if (localStorage.getItem('bbq_lumos') === '1') {
+      document.body.classList.add('lumos');
+      if (crest) crest.classList.add('lit');
+    }
+  } catch (e) {}
+
   /* ---------------- house themes ---------------- */
   const houses = document.getElementById('houses');
   if (houses) {
@@ -1112,6 +1264,7 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
       const cur = document.body.dataset.house;
       const next = cur === h ? '' : h;
       if (next) document.body.dataset.house = next; else document.body.removeAttribute('data-house');
+      try { if (next) localStorage.setItem('bbq_house', next); else localStorage.removeItem('bbq_house'); } catch (e) {}
       houses.querySelectorAll('.house').forEach(b => b.classList.toggle('on', b.dataset.house === next));
       if (!reduce) {
         const r = btn.getBoundingClientRect();
