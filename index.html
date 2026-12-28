@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wizarding Feast · 魔法燒烤盛宴</title>
+<meta name="description" content="Clubhouse BBQ 12 人盛宴菜單 · 2 January · The Wizarding Feast.">
+<meta property="og:title" content="The Wizarding Feast · 魔法燒烤盛宴">
+<meta property="og:description" content="Clubhouse BBQ · 12 人盛宴 · 2 January">
+<meta property="og:image" content="https://honkitat.github.io/clubhouse-bbq-feast/images/og.jpg">
+<meta name="theme-color" content="#0a0814">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0814' stroke='%23d4af37' stroke-width='2'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23d4af37'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#d4af37; --gold-l:#f4e0a1; --gold-d:#8c6a22;
+  --ink:#ece4d2; --muted:#d6c9a8;
+  --bg0:#05040a; --bg1:#131024;
+  --card:rgba(23,19,40,.72);
+  --accent:#d4af37;
+  --serif:"Cormorant Garamond","Noto Serif TC",Georgia,serif;
+  --zh:"Noto Serif TC","Cormorant Garamond",serif;
+  --display:"Cinzel Decorative","Noto Serif TC",serif;
+  --caps:"Cinzel",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg0); color:var(--ink);
+  font-family:var(--serif); font-size:18px; line-height:1.65;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-3; pointer-events:none;
+  background:
+    radial-gradient(120% 70% at 50% -10%, #2b2148 0%, #171230 38%, #0b0818 68%, #05040a 100%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='.045' stroke-width='1'%3E%3Ccircle cx='110' cy='110' r='96'/%3E%3Ccircle cx='110' cy='110' r='74'/%3E%3Cpath d='M110 14v192M14 110h192M42 42l136 136M178 42L42 178'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:520px 520px; opacity:.55;
+}
+canvas#magic{position:fixed; inset:0; z-index:-1; pointer-events:none; display:block}
+::selection{background:rgba(212,175,55,.35); color:#fff}
+
+/* ---------- floating candles ---------- */
+#candles{position:fixed; inset:0 0 auto 0; height:min(42vh,400px); z-index:0; pointer-events:none; overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 0%,#000 55%,transparent 96%);
+  mask-image:linear-gradient(#000 0%,#000 55%,transparent 96%);}
+.candle{position:absolute; top:56px; width:12px; border-radius:5px 5px 3px 3px;
+  background:linear-gradient(90deg,#6b5836 0%,#cdb98e 18%,#fff6e0 44%,#f0dfb6 60%,#b39a68 82%,#5c4c2e 100%);
+  box-shadow:0 0 34px 8px rgba(255,190,90,.13), inset 0 -16px 18px rgba(0,0,0,.32), inset 0 6px 6px rgba(255,255,255,.35);
+  animation:drift 9s ease-in-out infinite alternate;}
+.candle::before{content:""; position:absolute; left:-6px; right:-6px; bottom:-4px; height:14px; border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 72%);}
+.candle::after{content:""; position:absolute; top:2px; left:-1px; width:6px; height:30px; border-radius:0 0 5px 5px;
+  background:linear-gradient(#fff8e8,#e8d5a6); opacity:.85; filter:blur(.2px)}
+.candle .wick{position:absolute; top:-7px; left:50%; width:2px; height:8px; margin-left:-1px; background:#2a2016}
+.candle .flame{position:absolute; top:-30px; left:50%; width:15px; height:24px; margin-left:-7.5px;
+  background:radial-gradient(ellipse at 50% 74%, #fffdf2 0%, #ffeaa0 26%, #ffb53d 56%, rgba(255,120,20,.4) 78%, transparent 90%);
+  border-radius:50% 50% 46% 46% / 68% 68% 32% 32%;
+  filter:blur(.3px);
+  box-shadow:0 0 24px 9px rgba(255,180,60,.45), 0 0 70px 26px rgba(255,150,30,.18);
+  animation:flicker 1.4s ease-in-out infinite alternate;
+  transform-origin:50% 100%;
+}
+.candle .halo{position:absolute; top:-90px; left:50%; width:210px; height:210px; margin-left:-105px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,186,80,.20) 0%, rgba(255,160,40,.07) 34%, transparent 62%);
+  pointer-events:none}
+@keyframes flicker{
+  0%{transform:scale(1,1) rotate(-2deg); opacity:.96}
+  35%{transform:scale(.92,1.06) rotate(2deg); opacity:1}
+  70%{transform:scale(1.05,.94) rotate(-1deg); opacity:.9}
+  100%{transform:scale(.97,1.08) rotate(3deg); opacity:1}
+}
+@keyframes drift{
+  0%{transform:translateY(-8px)}
+  100%{transform:translateY(10px)}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative; z-index:1; text-align:center; padding:clamp(74px,13vh,130px) 20px clamp(26px,5vh,52px);}
+.castle{position:relative; display:block; margin:30px auto -14px; width:min(1180px,100%); opacity:.68; pointer-events:none; z-index:0;
+  filter:drop-shadow(0 0 22px rgba(212,175,55,.2));
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.55) 0%, #000 38%, #000 100%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.55) 0%, #000 38%, #000 100%);}
+.hero::before{content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background:radial-gradient(60% 52% at 50% 46%, rgba(6,4,12,.86) 0%, rgba(6,4,12,.55) 46%, transparent 78%);}
+.hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:44%; z-index:-1; pointer-events:none;
+  background:radial-gradient(58% 76% at 50% 100%, rgba(255,138,38,.20) 0%, rgba(255,110,20,.09) 42%, transparent 76%);}
+.crest{width:78px; height:78px; margin:0 auto 18px; display:block; filter:drop-shadow(0 0 16px rgba(212,175,55,.6)); animation:crestGlow 5s ease-in-out infinite alternate}
+@keyframes crestGlow{to{filter:drop-shadow(0 0 28px rgba(244,224,161,.85))}}
+.eyebrow{font-family:var(--caps); font-size:12.5px; letter-spacing:.3em; text-indent:.3em; color:#e3c684; text-transform:uppercase; margin:0 0 16px}
+.hero h1{
+  margin:0; font-family:var(--display); font-weight:900;
+  font-size:clamp(36px,6.6vw,78px); line-height:1.04; letter-spacing:.005em;
+  background:linear-gradient(178deg,#fff9e0 0%,#f3d888 26%,#c8963a 52%,#f7e6ab 74%,#a67c27 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 0 54px rgba(212,175,55,.28), 0 3px 0 rgba(0,0,0,.18);
+  filter:drop-shadow(0 4px 18px rgba(0,0,0,.55));
+}
+.zh-title{margin:12px 0 0; font-family:var(--zh); font-weight:900; font-size:clamp(30px,5.2vw,58px); letter-spacing:.28em; text-indent:.28em;
+  color:#fdf3d3; text-shadow:0 2px 22px rgba(212,175,55,.35), 0 2px 0 rgba(0,0,0,.25);}
+.zh-title small{display:block; margin-top:12px; font-size:clamp(12.5px,1.35vw,14px); font-weight:500; letter-spacing:.26em; text-indent:.26em; color:var(--muted); font-family:var(--caps)}
+.divider{display:flex; align-items:center; justify-content:center; gap:14px; margin:26px auto 0; max-width:520px; color:var(--gold)}
+.divider i{height:1px; flex:1; background:linear-gradient(90deg,transparent,rgba(212,175,55,.65)); display:block}
+.divider i:last-child{background:linear-gradient(270deg,transparent,rgba(212,175,55,.65))}
+.divider span{font-size:15px; letter-spacing:.2em; opacity:.9}
+.plaque{display:inline-flex; flex-wrap:wrap; justify-content:center; gap:12px 34px; margin:26px auto 0; padding:20px 36px;
+  border:1px solid rgba(212,175,55,.42); border-radius:2px; position:relative;
+  background:linear-gradient(180deg,rgba(212,175,55,.11),rgba(212,175,55,.02));
+  box-shadow:inset 0 0 0 1px rgba(255,240,200,.06), 0 18px 40px -22px rgba(0,0,0,.9);}
+.plaque::before,.plaque::after{content:""; position:absolute; width:7px; height:7px; background:var(--gold); transform:rotate(45deg); top:50%; margin-top:-3.5px}
+.plaque::before{left:-4px} .plaque::after{right:-4px}
+.plaque div{font-family:var(--caps); font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:#cbb27f}
+.plaque b{display:block; font-family:var(--zh); font-weight:700; font-size:18px; letter-spacing:.12em; color:#f8f0dc; margin-top:6px}
+.countdown{margin:22px auto 0; font-family:var(--caps); font-size:12.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted)}
+.countdown b{color:#f6e3ae; font-size:15px; letter-spacing:.16em; font-variant-numeric:tabular-nums}
+.hero-cta{display:inline-flex; align-items:center; gap:10px; margin-top:26px; padding:13px 30px; border-radius:2px; cursor:pointer;
+  border:1px solid rgba(212,175,55,.65); background:linear-gradient(180deg,rgba(212,175,55,.24),rgba(212,175,55,.07));
+  color:#fff6dd; font-family:var(--zh); font-size:14.5px; letter-spacing:.18em; text-decoration:none;
+  box-shadow:0 0 30px -10px rgba(212,175,55,.7), inset 0 0 22px rgba(212,175,55,.08); transition:.35s;}
+.hero-cta:hover{background:linear-gradient(180deg,rgba(212,175,55,.4),rgba(212,175,55,.14)); box-shadow:0 0 42px -8px rgba(212,175,55,.95); transform:translateY(-2px)}
+
+/* ---------- nav tabs ---------- */
+nav.tabs{position:sticky; top:0; z-index:40; padding:10px 16px; margin-top:10px;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  background:linear-gradient(180deg, rgba(6,5,12,.92), rgba(6,5,12,.62));
+  border-top:1px solid rgba(212,175,55,.16); border-bottom:1px solid rgba(212,175,55,.16);}
+.tabs-inner{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; max-width:1180px; margin:0 auto; justify-content:center; padding:3px 2px}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:40px; min-width:116px; padding:9px 20px; border:1px solid rgba(212,175,55,.28); border-radius:2px;
+  font-family:var(--zh); font-size:13.5px; letter-spacing:.08em; color:#dccfa8; text-decoration:none; white-space:nowrap;
+  background:rgba(212,175,55,.05); transition:.25s; cursor:pointer; position:relative;}
+.tab:hover{background:rgba(212,175,55,.16); color:#fff6dd; border-color:rgba(212,175,55,.6)}
+.tab.active{background:linear-gradient(180deg,rgba(212,175,55,.34),rgba(212,175,55,.12)); color:#fff8e2; border-color:rgba(212,175,55,.9); box-shadow:0 0 22px -6px rgba(212,175,55,.7)}
+.tab.active::after{content:""; position:absolute; left:14%; right:14%; bottom:-1px; height:2px; background:linear-gradient(90deg,transparent,#ffcf6a,transparent)}
+@media (max-width:820px){.tabs-inner{justify-content:flex-start}}
+
+/* ---------- sections ---------- */
+main{position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:0 20px 60px}
+.section{padding:clamp(44px,7vw,76px) 0 8px; scroll-margin-top:64px}
+.sec-head{text-align:center; margin-bottom:clamp(26px,4vw,42px)}
+.sec-rune{width:54px; height:54px; margin:0 auto 14px; border:1px solid rgba(212,175,55,.45); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:21px; color:var(--gold-l);
+  background:radial-gradient(circle at 50% 30%, rgba(212,175,55,.22), rgba(212,175,55,.03));
+  box-shadow:0 0 30px -8px rgba(212,175,55,.55), inset 0 0 18px rgba(212,175,55,.12);}
+.sec-head h2{margin:0; font-family:var(--zh); font-weight:900; font-size:clamp(24px,3.6vw,38px); letter-spacing:.22em; text-indent:.22em;
+  background:linear-gradient(180deg,#fff6da,#e3bf6a 55%,#b28a35); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.sec-head .sub{margin:8px 0 0; font-family:var(--caps); font-size:11.5px; letter-spacing:.36em; text-indent:.36em; text-transform:uppercase; color:var(--muted)}
+.sec-head .rule{width:120px; height:1px; margin:16px auto 0; background:linear-gradient(90deg,transparent,rgba(212,175,55,.7),transparent)}
+
+.grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.4vw,32px)}
+.grid.grid-1{grid-template-columns:minmax(0,430px); justify-content:center}
+.grid.grid-2{grid-template-columns:repeat(2,minmax(0,430px)); justify-content:center}
+.grid.grid-4{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:900px; margin:0 auto}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid,.grid.grid-4{grid-template-columns:1fr; gap:20px}}
+
+.card{position:relative; background:var(--card); border:1px solid rgba(212,175,55,.24); border-radius:3px; overflow:hidden;
+  cursor:pointer; transition:transform .45s cubic-bezier(.2,.7,.3,1), border-color .45s, box-shadow .45s;
+  box-shadow:0 26px 50px -34px rgba(0,0,0,.95); text-align:left; padding:0; font:inherit; color:inherit; width:100%;
+  display:flex; flex-direction:column;}
+.card::after{content:""; position:absolute; inset:0; pointer-events:none; border-radius:3px;
+  box-shadow:inset 0 0 0 1px rgba(255,240,200,.04), inset 0 0 60px rgba(212,175,55,.05); transition:.45s}
+.card:hover,.card:focus-visible{transform:translateY(-7px); border-color:rgba(212,175,55,.72);
+  box-shadow:0 34px 60px -30px rgba(0,0,0,1), 0 0 44px -14px rgba(212,175,55,.55); outline:none}
+.card:hover::after{box-shadow:inset 0 0 0 1px rgba(255,240,200,.18), inset 0 0 70px rgba(212,175,55,.12)}
+.card .frame{position:relative; aspect-ratio:4/3; overflow:hidden; background:#0b0914}
+.card .frame img{width:100%; height:100%; object-fit:cover; display:block;
+  filter:saturate(.92) contrast(1.06) brightness(.92) sepia(.06); transition:transform .9s cubic-bezier(.2,.7,.3,1), filter .6s;}
+.card:hover .frame img{transform:scale(1.07); filter:saturate(1.08) contrast(1.04) brightness(1.02) sepia(0)}
+.card .frame::after{content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(5,4,10,.04) 0%, rgba(5,4,10,.10) 50%, rgba(5,4,10,.82) 100%);}
+.card .badge{position:absolute; top:12px; left:12px; z-index:2; padding:5px 11px; border:1px solid rgba(212,175,55,.55);
+  background:rgba(7,6,14,.82); border-color:rgba(212,175,55,.7); color:#ffeec0; font-family:var(--zh); font-size:11px; letter-spacing:.14em; backdrop-filter:blur(6px)}
+.card .badge.hot{border-color:rgba(255,214,120,.95); background:linear-gradient(180deg,rgba(226,180,70,.95),rgba(170,124,32,.92)); color:#1a1206; font-weight:700; box-shadow:0 0 22px -6px rgba(255,200,90,.9)}
+.card .body{padding:16px 18px 18px; display:flex; flex-direction:column; gap:5px; flex:1}
+.card .zh{font-family:var(--zh); font-weight:700; font-size:18px; letter-spacing:.05em; line-height:1.4; color:#fbf1d8}
+.card .en{font-family:var(--caps); font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:#dbcdab; line-height:1.55}
+.card .lore{margin-top:8px; font-style:italic; font-family:var(--serif); font-size:16.5px; color:#e9ce84}
+.card .more{margin-top:auto; padding-top:12px; font-family:var(--caps); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:rgba(226,190,96,.9); transition:.3s}
+.card:hover .more{color:var(--gold-l)}
+
+/* ---------- footer ---------- */
+footer{position:relative; z-index:1; padding:56px 20px 70px; text-align:center; border-top:1px solid rgba(212,175,55,.16); margin-top:30px; background:linear-gradient(180deg,rgba(5,4,10,0),rgba(5,4,10,.75))}
+footer .bless{font-family:var(--zh); font-size:15px; letter-spacing:.28em; text-indent:.28em; color:#e3d2a4}
+footer .bless-sub{margin-top:8px; font-family:var(--caps); font-size:10.5px; letter-spacing:.32em; text-transform:uppercase; color:var(--muted)}
+footer .credits{max-width:900px; margin:30px auto 0; font-size:12px; line-height:1.9; color:#7d7566; text-align:left; font-family:var(--serif)}
+footer .credits summary{cursor:pointer; color:#9c917b; font-family:var(--caps); font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; text-align:center; padding:8px; outline:none}
+footer .credits a{color:#9e8d63; text-decoration:none; border-bottom:1px dotted rgba(158,141,99,.4)}
+footer .credits ol{padding-left:22px; margin:12px 0 0}
+
+/* ---------- modal ---------- */
+.modal{position:fixed; inset:0; z-index:90; display:none; align-items:center; justify-content:center; padding:20px;
+  background:radial-gradient(circle at 50% 40%, rgba(18,13,32,.82), rgba(3,2,6,.94)); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
+.modal.open{display:flex; animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{position:relative; width:min(880px,100%); max-height:90vh; overflow:auto; border:1px solid rgba(212,175,55,.5); border-radius:3px;
+  background:linear-gradient(160deg,#16122a 0%,#0d0a1a 60%,#120e22 100%);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 50px 100px -30px #000, 0 0 80px -20px rgba(212,175,55,.35);
+  animation:rise .42s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{opacity:0; transform:translateY(22px) scale(.97)}to{opacity:1; transform:none}}
+.sheet .close{position:absolute; top:10px; right:12px; z-index:3; width:36px; height:36px; border-radius:50%;
+  border:1px solid rgba(212,175,55,.5); background:rgba(8,6,16,.75); color:var(--gold-l); font-size:18px; cursor:pointer; line-height:1}
+.sheet .close:hover{background:rgba(212,175,55,.22)}
+.sheet .art{position:relative; aspect-ratio:16/9; overflow:hidden}
+.sheet .art img{width:100%; height:100%; object-fit:cover; display:block}
+.sheet .art::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,4,10,0) 35%,rgba(13,10,26,.95) 100%)}
+.sheet .content{padding:0 clamp(22px,4vw,44px) clamp(26px,4vw,40px); margin-top:-44px; position:relative}
+.sheet .kicker{font-family:var(--caps); font-size:10px; letter-spacing:.34em; text-transform:uppercase; color:var(--gold); margin:0 0 8px}
+.sheet h3{margin:0; font-family:var(--zh); font-weight:900; font-size:clamp(22px,3.4vw,32px); letter-spacing:.12em; color:#fdf4dc; line-height:1.35}
+.sheet .en2{margin:8px 0 0; font-family:var(--caps); font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:#b8aa8b}
+.sheet .lore2{margin:14px 0 0; font-style:italic; font-size:19px; color:#e2c67a}
+.sheet p.desc{margin:16px 0 0; font-family:var(--zh); font-size:16px; line-height:2; color:#ddd3bd}
+.sheet .credit{margin-top:22px; padding-top:14px; border-top:1px solid rgba(212,175,55,.2); font-size:12px; color:#7d7566}
+.sheet .credit a{color:#a5926a; text-decoration:none; border-bottom:1px dotted rgba(165,146,106,.4)}
+.sheet .nav{display:flex; justify-content:space-between; gap:12px; margin-top:20px}
+.sheet .nav button{flex:1; padding:10px 14px; border:1px solid rgba(212,175,55,.35); background:rgba(212,175,55,.05); color:#e6d5a7;
+  font-family:var(--caps); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; cursor:pointer; border-radius:2px; transition:.25s}
+.sheet .nav button:hover{background:rgba(212,175,55,.2); color:#fff8e2}
+
+/* ---------- snitch button ---------- */
+#snitch{position:fixed; right:18px; bottom:18px; z-index:70; width:50px; height:50px; border-radius:50%; cursor:pointer;
+  border:1px solid rgba(212,175,55,.55); background:radial-gradient(circle at 50% 35%, rgba(212,175,55,.28), rgba(8,6,16,.9) 70%);
+  box-shadow:0 0 26px -6px rgba(212,175,55,.7); display:grid; place-items:center; opacity:0; pointer-events:none; transition:.4s}
+#snitch.show{opacity:1; pointer-events:auto}
+#snitch span{font-size:19px; color:#f6e5ae; line-height:1}
+#snitch:hover{transform:translateY(-3px); box-shadow:0 0 34px -4px rgba(212,175,55,.9)}
+
+/* reveal */
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1; transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+  .reveal{opacity:1; transform:none}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .plaque{padding:12px 18px; gap:8px 18px}
+  .card .zh{font-size:17px}
+  #candles{height:230px}
+}
+</style>
+</head>
+<body>
+<canvas id="magic" aria-hidden="true"></canvas>
+<div id="candles" aria-hidden="true"></div>
+
+<header class="hero" id="top">
+  <svg class="crest" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff6d8"/><stop offset="45%" stop-color="#e6c169"/>
+        <stop offset="100%" stop-color="#9a7427"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="47" fill="none" stroke="url(#gg)" stroke-width="1.3" stroke-dasharray="2.5 4"/>
+    <circle cx="50" cy="50" r="40" fill="none" stroke="url(#gg)" stroke-width=".9" opacity=".7"/>
+    <path d="M50 24 L74 32 V55 C74 69 62 79 50 85 C38 79 26 69 26 55 V32 Z" fill="none" stroke="url(#gg)" stroke-width="1.7"/>
+    <path d="M50 36 C55 43 60 47 60 54 C60 62 55.5 68 50 68 C44.5 68 40 62 40 54 C40 47 45 43 50 36 Z" fill="url(#gg)" opacity=".9"/>
+    <path d="M50 50 C52 53 54 55 54 58 C54 61 52 63 50 63 C48 63 46 61 46 58 C46 55 48 53 50 50 Z" fill="#fff8e2" opacity=".85"/>
+    <circle cx="42.5" cy="84" r="1.5" fill="#e6c169"/><circle cx="57.5" cy="84" r="1.5" fill="#e6c169"/>
+  </svg>
+  <p class="eyebrow">The Clubhouse · Twelve Wizards · 2 January</p>
+  <h1>The Wizarding Feast</h1>
+  <p class="zh-title">魔法燒烤盛宴<small>Clubhouse BBQ · 12 人盛宴</small></p>
+  <div class="divider"><i></i><span>✦</span><i></i></div>
+  <div class="plaque">
+    <div>Date<b>2 January</b></div>
+    <div>Seats<b>12 人</b></div>
+    <div>Courses<b>16 味</b></div>
+    <div>Fire<b>炭火直燒</b></div>
+  </div>
+  <p class="countdown" id="countdown"></p>
+  <a class="hero-cta" href="#s1">翻開菜單 · Unroll the Menu</a>
+  <svg class="castle" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f0d088" stop-opacity=".9"/>
+        <stop offset="65%" stop-color="#b4893a" stop-opacity=".45"/>
+        <stop offset="100%" stop-color="#8c6a22" stop-opacity=".12"/>
+      </linearGradient>
+      <symbol id="twr" viewBox="0 0 60 200">
+        <path d="M2 200 V76 h9 v-12 h8 v12 h7 V46 l12 -30 12 30 v30 h7 v-12 h8 v12 h9 V200" fill="none"/>
+        <rect x="20" y="92" width="13" height="30" rx="6.5" fill="none"/>
+        <rect x="22" y="136" width="9" height="18" rx="4.5" fill="none"/>
+      </symbol>
+    </defs>
+    <g stroke="url(#cg)" stroke-width="1.2" fill="none">
+      <use href="#twr" x="30" y="60" width="80" height="140"/>
+      <use href="#twr" x="118" y="92" width="50" height="108"/>
+      <use href="#twr" x="186" y="34" width="102" height="166"/>
+      <use href="#twr" x="330" y="98" width="48" height="102"/>
+      <use href="#twr" x="408" y="54" width="90" height="146"/>
+      <use href="#twr" x="470" y="76" width="62" height="124"/>
+      <use href="#twr" x="547" y="14" width="110" height="186"/>
+      <use href="#twr" x="672" y="80" width="62" height="120"/>
+      <use href="#twr" x="858" y="48" width="88" height="152"/>
+      <use href="#twr" x="982" y="94" width="50" height="106"/>
+      <use href="#twr" x="1058" y="58" width="80" height="142"/>
+      <path d="M0 199 H1200"/>
+      <path d="M286 199 q32 -36 64 0 M498 199 q28 -32 56 0 M742 199 q30 -34 60 0 M930 199 q26 -30 52 0"/>
+    </g>
+  </svg>
+</header>
+
+<nav class="tabs" aria-label="菜單章節">
+  <div class="tabs-inner" id="tabs"></div>
+</nav>
+
+<main id="menu"></main>
+
+<footer>
+  <p class="bless">願火長明，願酒滿杯</p>
+  <p class="bless-sub">Mischief Managed · 2 January</p>
+  <details class="credits">
+    <summary>Image credits &amp; colophon</summary>
+    <p style="text-align:center;margin:6px 0 0;color:#7d7566">Dish photographs are Creative Commons / public-domain works sourced from Wikimedia Commons. Click any card for its author and licence.</p>
+    <ol id="credits"></ol>
+  </details>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="sheet" id="sheet">
+    <button class="close" id="m-close" aria-label="關閉">✕</button>
+    <div class="art"><img id="m-img" src="" alt=""></div>
+    <div class="content">
+      <p class="kicker" id="m-kicker"></p>
+      <h3 id="m-title"></h3>
+      <p class="en2" id="m-en"></p>
+      <p class="lore2" id="m-lore"></p>
+      <p class="desc" id="m-desc"></p>
+      <p class="credit" id="m-credit"></p>
+      <div class="nav">
+        <button id="m-prev">‹ 上一味</button>
+        <button id="m-next">下一味 ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="snitch" aria-label="回到頂部"><span>⚡</span></button>
+
+<script>
+const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Prologue · Welcome Draughts", "rune": "✦"}, {"id": "s2", "zh": "鮮味海鮮四重奏", "en": "The Black Lake's Bounty", "rune": "❖"}, {"id": "s3", "zh": "主廚肉食盛宴", "en": "The Forbidden Forest Grill", "rune": "☽"}, {"id": "s4", "zh": "精選爆汁串燒", "en": "Enchanted Skewers", "rune": "✧"}, {"id": "s5", "zh": "田園時蔬與解膩燒果", "en": "Herbology Garden", "rune": "❦"}, {"id": "s6", "zh": "主食", "en": "The Great Hall's Daily Bread", "rune": "✷"}], "dishes": [{"id": "squid", "section": "s1", "badge": "招牌 SIGNATURE", "zh": "炭烤日本超巨大魷魚一夜干", "en": "Charcoal-Grilled Giant Squid, One-Night Dried", "lore": "The Giant Squid's Last Stand", "desc": "取日本巨型魷魚，鹽水浸漬後一夜風乾，鮮味濃縮。炭火直逼，外層微焦而起泡，肉質仍彈牙，魷魚香氣最濃處正在薄翅邊緣。", "img": "images/squid.jpg", "credit": {"author": "t-mizo", "license": "CC BY", "url": "https://www.flickr.com/photos/47626742@N07/8212526037"}}, {"id": "mirin", "section": "s1", "badge": "迎賓 WELCOME", "zh": "炙燒日式味醂魚乾", "en": "Mirin-Glazed Seared Fish Jerky", "lore": "Golden Snitch Jerky", "desc": "味醂、醬油與砂糖慢火收成亮澤醬汁，刷在風乾魚身再以猛火炙燒。糖分焦化成琥珀色脆邊，甜鹹交錯，是佐酒的第一口。", "img": "images/mirin.jpg", "credit": {"author": "[puamelia]", "license": "CC BY-SA", "url": "https://www.flickr.com/photos/26226522@N08/2517158607"}}, {"id": "scallop", "section": "s2", "badge": "主廚 CHEF'S CHOICE", "zh": "雙色芝士焗元貝", "en": "Double-Cheese Baked Scallops", "lore": "Scallops of the Black Lake", "desc": "半殼元貝鋪上兩種芝士，焗至邊緣金黃、中心半融。貝肉汁水鎖在殼內，挖起時芝士拉絲，鮮甜與奶香同入口。", "img": "images/scallop.jpg", "credit": {"author": "dbgg1979", "license": "CC BY", "url": "https://www.flickr.com/photos/11538141@N08/3493292719"}}, {"id": "razorclam", "section": "s2", "badge": "主廚 CHEF'S CHOICE", "zh": "金蒜牛油烤蟶子皇", "en": "Razor Clams with Crispy Garlic Butter", "lore": "Razorclaw Clams", "desc": "蟶子皇開殼留肉，鋪金黃炸蒜與牛油，炭火快烤至殼邊冒泡。蒜香先行，蟶肉爽脆帶海水甜，火候差一分即老。", "img": "images/razorclam.jpg", "credit": {"author": "avlxyz", "license": "CC BY-SA", "url": "https://www.flickr.com/photos/10559879@N00/4590883999"}}, {"id": "surfclam", "section": "s2", "badge": "鮮味 FROM THE SEA", "zh": "香蒜牛油燒北寄貝", "en": "Garlic Butter Grilled Surf Clam", "lore": "Hufflepuff Hearth Clams", "desc": "北寄貝厚切，以蒜蓉牛油慢燒，貝邊微卷即離火。入口先是牛油蒜香，隨後是北寄貝獨有的爽滑與淡淡甘味。", "img": "images/surfclam.jpg", "credit": {"author": "Fumikas Sagisavas", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Freshippo_steamed_oysters_with_vermicelli_and_garlic.jpg"}}, {"id": "prawn", "section": "s2", "badge": "招牌 SIGNATURE", "zh": "金沙鹹蛋黃珍寶黑虎蝦", "en": "Salted Egg Yolk Tiger Prawns", "lore": "Dragon-Egg Prawns", "desc": "珍寶黑虎蝦先炸後炒，裹上鹹蛋黃金沙，起鑊前撒少許辣椒碎。蝦殼香脆、蝦肉彈牙，鹹香在指尖留得最久。", "img": "images/prawn.jpg", "credit": {"author": "Dixitkedar", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_Garlic_butter_prawns_with_spicy_prawn_heads.jpg"}}, {"id": "steak", "section": "s3", "badge": "重頭戲 MAIN EVENT", "zh": "慢煮逆煎澳洲 M4 牛扒（2kg）", "en": "Reverse-Seared Australian M4 Steak · 2kg", "lore": "The Half-Giant's Steak", "desc": "原塊澳洲 M4 和牛先低溫慢煮，再以高溫逆煎封面上色，靜置後切厚件。外層焦香、內裡粉嫩，肉汁在切面慢慢滲出。", "img": "images/steak.jpg", "credit": {"author": "jeffreyw", "license": "CC BY", "url": "https://www.flickr.com/photos/7927684@N03/7054702687"}}, {"id": "porkneck", "section": "s3", "badge": "炭火 CHARCOAL", "zh": "泰式椒鹽爽口豬頸肉", "en": "Thai Salt & Pepper Grilled Pork Neck", "lore": "Thai-Cursed Pork Neck", "desc": "豬頸肉切厚片，以泰式椒鹽醃透，炭火烤至油脂滴落、邊位焦脆。咬下爽口帶脆，椒鹽香與油脂甘香同時散開。", "img": "images/porkneck.jpg", "credit": {"author": "Peachyeung316", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_Pork_neck_meat_with_sweet_spicy_sauce.jpg"}}, {"id": "wings", "section": "s3", "badge": "人氣 FAVOURITE", "zh": "三色風味雞中翼", "en": "Three-Flavour Chicken Mid-Wings", "lore": "Three Broomsticks Wings", "desc": "雞中翼分三味：蜜糖醬油、香辣孜然、香草檸檬。同一爐火烤出三種色澤，皮脆肉嫩，適合十二人各取所好。", "img": "images/wings.jpg", "credit": {"author": "Emilian Robert Vicol from Com. Balanesti, Romania", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Barbecue-Chicken-Wings_13264-480x360_(4791356615).jpg"}}, {"id": "sausage", "section": "s3", "badge": "炭火 CHARCOAL", "zh": "炭烤台灣墨魚汁香腸", "en": "Charcoal-Grilled Taiwanese Squid-Ink Sausage", "lore": "Sausage of the Dark Arts", "desc": "台灣香腸混入墨魚汁，烏黑油亮，炭烤後腸衣微裂。咬開先是海味，後是豬肉甜香與淡淡蒜味，配酒極佳。", "img": "images/sausage.jpg", "credit": {"author": "bryan... from Taipei, Taiwan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Food_%E7%AA%AF%E7%83%A4%E9%A6%AC%E9%88%B4%E8%96%AF,_%E7%AA%AF%E7%83%A4%E7%BE%A9%E5%BC%8F%E9%A6%99%E8%85%B8,_%E7%BE%A9%E5%BC%8F%E6%89%8B%E5%B7%A5%E7%94%9C%E7%94%9C%E5%9C%88,_Patata_Al_Forno,_Salsiccia,_Solo_Pizza_Napoletana,_%E5%8F%B0%E5%8C%97_(22426104216).jpg"}}, {"id": "meatballs", "section": "s4", "badge": "串燒 SKEWER", "zh": "精選雜錦丸", "en": "Assorted Meatball & Fishball Skewers", "lore": "Bubbling Cauldron Balls", "desc": "數款丸類串成雜錦，含牛丸、墨魚丸、貢丸等，炭火慢烤至表面金黃。每串口感各異，是爐邊最熱鬧的一味。", "img": "images/meatballs.jpg", "credit": {"author": "Revelpatiogrill", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Cajun_Meatballs_in_Peach_BBQ_Sauce_at_The_Revel_Patio_Grill.jpg"}}, {"id": "zucchini", "section": "s5", "badge": "田園 GARDEN", "zh": "香草海鹽炭烤翠玉瓜", "en": "Charcoal-Grilled Courgette with Herbs & Sea Salt", "lore": "Herbology Courgette", "desc": "翠玉瓜切厚片，刷橄欖油、撒海鹽與乾香草，炭火烤至兩面帶格紋。外微焦、內多汁，清甜中帶香草氣息，解膩最好。", "img": "images/zucchini.jpg", "credit": {"author": "Jeremy Keith", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_zucchini.jpg"}}, {"id": "enoki", "section": "s5", "badge": "田園 GARDEN", "zh": "蒜蓉牛油錫紙焗金菇", "en": "Foil-Baked Enoki with Garlic Butter", "lore": "Pensieve Enoki", "desc": "金菇鋪蒜蓉牛油，以錫紙包好直入炭火，燜至軟身吸盡汁水。打開錫紙一刻香氣四散，金菇絲絲入味。", "img": "images/enoki.jpg", "credit": {"author": "Unknown", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_Bacon_crab_stick_sausages_pork_Baguio_beans_29_January_2025_PhilippinesA.jpg"}}, {"id": "pineapple", "section": "s5", "badge": "甜果 SWEET", "zh": "蜜糖燒菠蘿", "en": "Honey-Glazed Grilled Pineapple", "lore": "Honeydukes Pineapple", "desc": "菠蘿厚切，掃蜜糖後炭火慢燒，糖分焦化成薄脆糖衣。熱食時酸甜多汁，是盛宴收尾的清口之選。", "img": "images/pineapple.jpg", "credit": {"author": "Zainakil", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Assorted_Indian_Barbecue.jpg"}}, {"id": "flatbread", "section": "s6", "badge": "主食 STAPLE", "zh": "黑松露野菌意式長薄餅", "en": "Black Truffle & Wild Mushroom Flatbread", "lore": "Truffle of the Chamber", "desc": "長形薄餅底薄脆，鋪野菌、芝士與黑松露醬，出爐後再刨少許松露。菌香濃郁不膩，切件分享最方便。", "img": "images/flatbread.jpg", "credit": {"author": "Jen Arrr", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Chorizo_Mushroom_flatbread_pizza_(7061998477).jpg"}}, {"id": "garlicbread", "section": "s6", "badge": "主食 STAPLE", "zh": "馬來西亞香脆法式蒜蓉包", "en": "Malaysian-Style Crispy Garlic Baguette", "lore": "The Great Hall Baguette", "desc": "法包切厚片，抹上蒜蓉牛油焗至金黃香脆。外脆內軟，蒜香濃而不搶，正好蘸盡滿桌燒烤的肉汁。", "img": "images/garlicbread.jpg", "credit": {"author": "ayustety from Tokyo, JAPAN", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:GarlicBread.jpg"}}]};
+</script>
+<script>
+(function () {
+  const dishes = SITE.dishes;
+  const byId = Object.fromEntries(dishes.map(d => [d.id, d]));
+
+  /* ---------------- candles ---------------- */
+  (function buildCandles() {
+    const wrap = document.getElementById('candles');
+    const layout = [
+      // x%, height, top, width, blur, opacity
+      [3.5, 150, 6, 15, 0, 1],
+      [9, 96, 30, 11, 0.9, .78],
+      [14.5, 176, 0, 17, 0, 1],
+      [20.5, 108, 34, 12, 0.7, .85],
+      [26.5, 142, 18, 14, 0, .95],
+      [32.5, 70, 44, 9, 1.2, .6],
+      [67.5, 78, 40, 10, 1.1, .62],
+      [73.5, 152, 10, 15, 0, .96],
+      [79.5, 100, 32, 11, 0.8, .82],
+      [85.5, 170, 2, 16, 0, 1],
+      [91.5, 92, 36, 10, 1, .72],
+      [96.5, 132, 22, 13, 0, .92]
+    ];
+    layout.forEach(([x, h, top, w, blur, op], i) => {
+      const c = document.createElement('div');
+      c.className = 'candle';
+      c.style.left = x + '%';
+      c.style.height = h + 'px';
+      c.style.width = w + 'px';
+      c.style.top = (top + 14) + 'px';
+      c.style.filter = blur ? ('blur(' + blur + 'px)') : 'none';
+      c.style.opacity = op;
+      c.style.animationDuration = (7 + (i % 5) * 1.6) + 's';
+      c.style.animationDelay = (-i * 1.3) + 's';
+      c.innerHTML = '<div class="halo"></div><div class="flame" style="animation-delay:' + (-i * 0.37) + 's"></div><div class="wick"></div>';
+      wrap.appendChild(c);
+    });
+  })();
+
+  /* ---------------- starfield + embers ---------------- */
+  (function magicCanvas() {
+    const cv = document.getElementById('magic');
+    const ctx = cv.getContext('2d');
+    let w, h, stars = [], embers = [], shooting = null, t = 0;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resize() {
+      w = cv.width = window.innerWidth * devicePixelRatio;
+      h = cv.height = window.innerHeight * devicePixelRatio;
+      cv.style.width = window.innerWidth + 'px';
+      cv.style.height = window.innerHeight + 'px';
+      const n = Math.round((window.innerWidth * window.innerHeight) / 9000);
+      stars = Array.from({ length: Math.min(n, 260) }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: (Math.random() * 1.15 + 0.25) * devicePixelRatio,
+        a: Math.random() * 0.6 + 0.15, sp: Math.random() * 0.018 + 0.004, ph: Math.random() * 6.28
+      }));
+      embers = Array.from({ length: 26 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: (Math.random() * 1.6 + 0.6) * devicePixelRatio,
+        vy: -(Math.random() * 0.22 + 0.06) * devicePixelRatio,
+        vx: (Math.random() - 0.5) * 0.18 * devicePixelRatio,
+        a: Math.random() * 0.5 + 0.2, ph: Math.random() * 6.28
+      }));
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      t += 0.016;
+      for (const s of stars) {
+        const tw = 0.55 + 0.45 * Math.sin(t * s.sp * 30 + s.ph);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, 6.283);
+        ctx.fillStyle = 'rgba(226,214,255,' + (s.a * tw).toFixed(3) + ')';
+        ctx.fill();
+      }
+      for (const e of embers) {
+        e.x += e.vx; e.y += e.vy;
+        if (e.y < -20) { e.y = h + 20; e.x = Math.random() * w; }
+        if (e.x < -20) e.x = w + 20; else if (e.x > w + 20) e.x = -20;
+        const glow = 0.6 + 0.4 * Math.sin(t * 1.7 + e.ph);
+        const g = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 6);
+        g.addColorStop(0, 'rgba(255,204,110,' + (e.a * glow).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(255,150,40,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(e.x, e.y, e.r * 6, 0, 6.283); ctx.fill();
+      }
+      if (shooting) {
+        shooting.x += shooting.vx; shooting.y += shooting.vy; shooting.life -= 0.012;
+        const grd = ctx.createLinearGradient(shooting.x, shooting.y, shooting.x - shooting.vx * 14, shooting.y - shooting.vy * 14);
+        grd.addColorStop(0, 'rgba(255,248,210,' + Math.max(shooting.life, 0).toFixed(2) + ')');
+        grd.addColorStop(1, 'rgba(255,220,140,0)');
+        ctx.strokeStyle = grd; ctx.lineWidth = 2 * devicePixelRatio;
+        ctx.beginPath(); ctx.moveTo(shooting.x, shooting.y);
+        ctx.lineTo(shooting.x - shooting.vx * 14, shooting.y - shooting.vy * 14); ctx.stroke();
+        if (shooting.life <= 0) shooting = null;
+      } else if (Math.random() < 0.003) {
+        shooting = {
+          x: Math.random() * w * 0.8 + w * 0.1, y: Math.random() * h * 0.35,
+          vx: (Math.random() * 6 + 6) * devicePixelRatio,
+          vy: (Math.random() * 2.4 + 2) * devicePixelRatio,
+          life: 1
+        };
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  /* ---------------- render sections + cards ---------------- */
+  const tabsEl = document.getElementById('tabs');
+  const menuEl = document.getElementById('menu');
+  SITE.sections.forEach((sec, si) => {
+    const items = dishes.filter(d => d.section === sec.id);
+    const a = document.createElement('a');
+    a.className = 'tab'; a.href = '#' + sec.id; a.textContent = sec.zh;
+    a.dataset.sec = sec.id;
+    tabsEl.appendChild(a);
+
+    const s = document.createElement('section');
+    s.className = 'section'; s.id = sec.id; s.dataset.sec = sec.id;
+    s.innerHTML =
+      '<div class="sec-head reveal">' +
+        '<div class="sec-rune">' + sec.rune + '</div>' +
+        '<h2>' + sec.zh + '</h2>' +
+        '<p class="sub">' + sec.en + '</p>' +
+        '<div class="rule"></div>' +
+      '</div>' +
+      '<div class="grid"></div>';
+    const grid = s.querySelector('.grid');
+    if (items.length === 1) grid.classList.add('grid-1');
+    else if (items.length === 2) grid.classList.add('grid-2');
+    else if (items.length === 4) grid.classList.add('grid-4');
+    items.forEach((d, i) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'card reveal';
+      card.style.transitionDelay = (i * 70) + 'ms';
+      card.dataset.id = d.id;
+      const hot = /招牌|主廚|重頭戲|人氣/.test(d.badge) ? ' hot' : '';
+      card.innerHTML =
+        '<div class="frame">' +
+          '<span class="badge' + hot + '">' + d.badge + '</span>' +
+          '<img loading="lazy" src="' + d.img + '" alt="' + d.zh + '">' +
+        '</div>' +
+        '<div class="body">' +
+          '<div class="zh">' + d.zh + '</div>' +
+          '<div class="en">' + d.en + '</div>' +
+          '<div class="lore">' + d.lore + '</div>' +
+          '<div class="more">閱讀食譜 · Open ↗</div>' +
+        '</div>';
+      card.addEventListener('click', () => openModal(d.id));
+      grid.appendChild(card);
+    });
+    menuEl.appendChild(s);
+  });
+
+  /* ---------------- footer credits ---------------- */
+  const creditsEl = document.getElementById('credits');
+  dishes.forEach(d => {
+    const li = document.createElement('li');
+    li.innerHTML = d.zh + ' — ' + d.credit.author +
+      (d.credit.license ? ' · ' + d.credit.license : '') +
+      ' · <a href="' + d.credit.url + '" target="_blank" rel="noopener">來源</a>';
+    creditsEl.appendChild(li);
+  });
+
+  /* ---------------- modal ---------------- */
+  const modal = document.getElementById('modal');
+  const mImg = document.getElementById('m-img');
+  const mTitle = document.getElementById('m-title');
+  const mEn = document.getElementById('m-en');
+  const mLore = document.getElementById('m-lore');
+  const mDesc = document.getElementById('m-desc');
+  const mCredit = document.getElementById('m-credit');
+  const mKicker = document.getElementById('m-kicker');
+  let currentIdx = 0;
+
+  function openModal(id) {
+    currentIdx = dishes.findIndex(d => d.id === id);
+    paint();
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('m-close').focus();
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function paint() {
+    const d = dishes[currentIdx];
+    const sec = SITE.sections.find(s => s.id === d.section);
+    mImg.src = d.img; mImg.alt = d.zh;
+    mTitle.textContent = d.zh;
+    mEn.textContent = d.en;
+    mLore.textContent = d.lore;
+    mDesc.textContent = d.desc;
+    mKicker.textContent = sec.zh + ' · ' + (currentIdx + 1) + ' / ' + dishes.length;
+    mCredit.innerHTML = 'Photo: ' + d.credit.author + ' · ' + d.credit.license +
+      ' · <a href="' + d.credit.url + '" target="_blank" rel="noopener">Wikimedia Commons</a>';
+  }
+  document.getElementById('m-close').addEventListener('click', closeModal);
+  document.getElementById('m-prev').addEventListener('click', () => { currentIdx = (currentIdx - 1 + dishes.length) % dishes.length; paint(); });
+  document.getElementById('m-next').addEventListener('click', () => { currentIdx = (currentIdx + 1) % dishes.length; paint(); });
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowRight') { currentIdx = (currentIdx + 1) % dishes.length; paint(); }
+    if (e.key === 'ArrowLeft') { currentIdx = (currentIdx - 1 + dishes.length) % dishes.length; paint(); }
+  });
+
+  /* ---------------- countdown ---------------- */
+  (function countdown() {
+    const el = document.getElementById('countdown');
+    const target = new Date('2027-01-02T00:00:00+08:00').getTime();
+    function tick() {
+      const now = Date.now();
+      let diff = target - now;
+      if (diff <= 0) { el.innerHTML = 'The feast has <b>begun</b> ✦'; return; }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor(diff % 86400000 / 3600000);
+      const m = Math.floor(diff % 3600000 / 60000);
+      el.innerHTML = '<b>' + d + 'd ' + h + 'h ' + m + 'm</b> until the feast';
+    }
+    tick(); setInterval(tick, 30000);
+  })();
+
+  /* ---------------- reveal ---------------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------------- scroll spy + snitch ---------------- */
+  const tabs = [...document.querySelectorAll('.tab')];
+  const secs = [...document.querySelectorAll('.section')];
+  const snitch = document.getElementById('snitch');
+  function onScroll() {
+    let active = secs[0];
+    let best = -1e9;
+    for (const s of secs) {
+      const top = s.getBoundingClientRect().top;
+      if (top - 160 <= 0 && top - 160 > best) { best = top - 160; active = s; }
+    }
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.sec === active.id));
+    snitch.classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  snitch.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+candidates/
+cand2/
+cand4/
+ov/
+sheets/
+cand2_sheets/
+cand3_sheets/
+ov_sheets/
+shots/
+picks/
+scripts/
+extra/
+*.json
+*.log
