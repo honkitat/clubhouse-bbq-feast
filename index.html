@@ -412,6 +412,58 @@ kbd{font-family:var(--caps); font-size:11px; padding:1px 6px; border:1px solid r
   .tips-panel{right:12px; bottom:120px}
 }
 
+
+/* ---------- macros ---------- */
+.macros{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.mchip{font-family:var(--caps); font-size:10px; letter-spacing:.08em; padding:2px 7px; border:1px solid rgba(212,175,55,.28);
+  border-radius:2px; background:rgba(212,175,55,.06); color:#d9c9a4; white-space:nowrap}
+.mchip b{color:#f7e6b8; font-weight:600}
+.modal-macros{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px}
+.mm{border:1px solid rgba(212,175,55,.28); border-radius:3px; padding:10px 8px; text-align:center; background:rgba(212,175,55,.05)}
+.mm b{display:block; font-family:var(--caps); font-size:18px; color:#f8e8bd}
+.mm span{font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:#b6a887}
+.modal-note{margin:10px 0 0; font-size:12px; color:#9c8f76}
+
+.macro-wrap{max-width:960px; margin:0 auto; padding-bottom:110px}
+.macro-head{display:grid; grid-template-columns:1fr 210px 160px; gap:10px; padding:0 12px 10px;
+  font-family:var(--caps); font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:#b09f78}
+.macro-head span:nth-child(2),.macro-head span:nth-child(3){text-align:right}
+.macro-legend{margin:0 auto 14px; text-align:center; font-family:var(--caps); font-size:10.5px; letter-spacing:.14em; color:#9c8e6f; text-transform:uppercase}
+.mrow{display:grid; grid-template-columns:1fr 210px 160px; gap:10px; align-items:center; width:100%;
+  padding:10px 12px; border:1px solid rgba(212,175,55,.16); border-radius:3px; margin-bottom:8px;
+  background:rgba(12,10,22,.55); transition:border-color .25s, background .25s}
+.mrow:hover{border-color:rgba(212,175,55,.45); background:rgba(212,175,55,.06)}
+.mrow .mname{font-family:var(--zh); font-size:14.5px; letter-spacing:.03em; color:#f4e9cf}
+.mrow .mname small{display:block; font-family:var(--caps); font-size:9.5px; letter-spacing:.14em; color:#a99a7a; text-transform:uppercase; margin-top:2px}
+.mrow .mper{font-family:var(--caps); font-size:11.5px; color:#d6c69e; text-align:right; white-space:nowrap}
+.mrow .mper b{color:#f8e8bd}
+.mgram{display:flex; align-items:center; gap:6px; justify-content:flex-end}
+.mquick{flex:0 0 auto; padding:6px 8px; border:1px solid rgba(212,175,55,.35); border-radius:2px; background:rgba(212,175,55,.10);
+  color:#f0dcaa; font-family:var(--caps); font-size:10px; letter-spacing:.06em; cursor:pointer; transition:.2s}
+.mquick:hover{background:rgba(212,175,55,.28); color:#fff6dd}
+.mrow input{width:80px; text-align:right; padding:8px 10px; border:1px solid rgba(212,175,55,.35); border-radius:2px;
+  background:rgba(0,0,0,.4); color:#f7e9c4; font-family:var(--caps); font-size:13px; outline:none; transition:.2s}
+.mrow input:focus{border-color:rgba(255,220,130,.9); box-shadow:0 0 18px -6px rgba(255,210,120,.8)}
+.macro-totals{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px; position:sticky; bottom:14px; z-index:5;
+  padding:6px; border-radius:6px; background:rgba(8,6,16,.9); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 18px 40px -18px #000, 0 0 0 1px rgba(212,175,55,.22)}
+.mt{border:1px solid rgba(212,175,55,.3); border-radius:3px; padding:12px 10px; text-align:center;
+  background:linear-gradient(180deg, rgba(212,175,55,.10), rgba(212,175,55,.02))}
+.mt b{display:block; font-family:var(--caps); font-size:22px; color:#fbeec4}
+.mt span{font-family:var(--caps); font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:#b6a887}
+.macro-actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:20px}
+.macro-actions .hero-cta{margin-top:0; font-size:13px; padding:11px 22px}
+.macro-note{max-width:720px; margin:18px auto 0; text-align:center; font-size:12px; line-height:1.8; color:#95886f}
+@media (max-width:680px){
+  .macro-head{display:none}
+  .mrow{grid-template-columns:1fr 150px; grid-template-areas:"name grams" "per per"; row-gap:6px}
+  .mrow .mname{grid-area:name}
+  .mrow .mper{grid-area:per; text-align:left; font-size:11px}
+  .mrow input{grid-area:grams}
+  .macro-totals{grid-template-columns:repeat(2,1fr)}
+  .modal-macros{grid-template-columns:repeat(2,1fr)}
+}
+
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important; transition:none !important}
   .reveal{opacity:1; transform:none}
@@ -523,6 +575,27 @@ kbd{font-family:var(--caps); font-size:11px; padding:1px 6px; border:1px solid r
     <div class="house-grid" id="houseGrid"></div>
     <div class="sort-actions"><button id="sortBtn" class="hero-cta" type="button">重新分院 · Re-sort</button></div>
   </section>
+
+  <section class="section" id="macros">
+    <div class="sec-head reveal">
+      <div class="sec-rune"><span>✦</span></div>
+      <h2>營養計算 · Macro Lab</h2>
+      <p class="sub">Per 100 g macros + meal-prep calculator</p>
+      <div class="rule"></div>
+    </div>
+    <div class="macro-wrap">
+      <p class="macro-legend">P = protein · F = fat · C = carbs — grams per 100 g</p>
+      <div class="macro-head"><span>菜式</span><span>每 100 g</span><span>克數 grams</span></div>
+      <div id="macroRows"></div>
+      <div class="macro-totals" id="macroTotals" aria-live="polite"></div>
+      <div class="macro-actions">
+        <button class="hero-cta" id="macroCopy" type="button">複製小計 · Copy</button>
+        <button class="hero-cta ghost" id="macroAuto" type="button">高蛋白 120 g · Auto-fill</button>
+        <button class="hero-cta ghost" id="macroClear" type="button">清除 · Clear</button>
+      </div>
+      <p class="macro-note">數字係按每款菜式嘅典型配方（食材重量、煮食失水）估算，每 100 g 可食部分；未計個別師傅落油／調味差異。Kitchen estimates, not lab-tested.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -552,6 +625,7 @@ kbd{font-family:var(--caps); font-size:11px; padding:1px 6px; border:1px solid r
       <p class="en2" id="m-en"></p>
       <p class="lore2" id="m-lore"></p>
       <p class="desc" id="m-desc"></p>
+      <div class="modal-macros" id="m-macros"></div>
       <p class="credit" id="m-credit"></p>
       <div class="nav">
         <button id="m-prev">‹ 上一味</button>
@@ -578,7 +652,7 @@ kbd{font-family:var(--caps); font-size:11px; padding:1px 6px; border:1px solid r
 </div>
 
 <script>
-const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-Up Bites", "rune": "✦"}, {"id": "s2", "zh": "鮮味海鮮四重奏", "en": "Seafood, Four Ways", "rune": "❖"}, {"id": "s3", "zh": "主廚肉食盛宴", "en": "The Meat Line-Up", "rune": "☽"}, {"id": "s4", "zh": "精選爆汁串燒", "en": "Skewer Corner", "rune": "✧"}, {"id": "s5", "zh": "田園時蔬與解膩燒果", "en": "Greens & Something Sweet", "rune": "❦"}, {"id": "s6", "zh": "主食", "en": "Bread & Carbs", "rune": "✷"}], "dishes": [{"id": "squid", "section": "s1", "badge": "招牌 SIGNATURE", "zh": "炭烤日本超巨大魷魚一夜干", "en": "Charcoal-Grilled Giant Squid, One-Night Dried", "lore": "The Giant Squid's Last Stand", "desc": "巨型魷魚用鹽水醃過，再一夜風乾，鮮味更濃。炭火直燒至外層微焦起泡，肉質依然彈牙，最香是薄翅邊位。", "img": "images/squid.jpg", "credit": {"author": "suri", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Ikayaki_(7629347178).jpg"}}, {"id": "mirin", "section": "s1", "badge": "開場 OPENER", "zh": "炙燒日式味醂魚乾", "en": "Mirin-Glazed Seared Fish Fillet", "lore": "Golden Snitch Glaze", "desc": "味醂、醬油、糖慢火收成亮汁，刷上風乾魚身後猛火炙燒。糖分焦化成琥珀色脆邊，甜鹹交錯，超適合佐酒。", "img": "images/mirin.jpg", "credit": {"author": "Totti", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Salmon_Saikyo-Yaki.jpg"}}, {"id": "scallop", "section": "s2", "badge": "主廚 CHEF'S CHOICE", "zh": "雙色芝士焗元貝", "en": "Double-Cheese Baked Scallops", "lore": "Scallops from the Black Lake", "desc": "半殼元貝鋪上兩款芝士，焗至邊位金黃、中間半融。貝汁鎖在殼內，一挖就拉絲，鮮甜加奶香一次過。", "img": "images/scallop.jpg", "credit": {"author": "dbgg1979", "license": "CC BY", "url": "https://www.flickr.com/photos/11538141@N08/3493292719"}}, {"id": "razorclam", "section": "s2", "badge": "主廚 CHEF'S CHOICE", "zh": "金蒜牛油烤蟶子皇", "en": "Razor Clams with Crispy Garlic Butter", "lore": "Razor-Claw Clams", "desc": "蟶子皇開殼留肉，鋪上炸蒜與牛油，炭火快烤至殼邊冒泡。蒜香先到，蟶肉爽脆帶海水甜，火候差一分就老。", "img": "images/razorclam.jpg", "credit": {"author": "rjw1", "license": "CC BY-SA", "url": "https://www.flickr.com/photos/48524258@N00/2314626712"}}, {"id": "surfclam", "section": "s2", "badge": "鮮味 FROM THE SEA", "zh": "香蒜牛油燒北寄貝", "en": "Garlic Butter Grilled Surf Clam", "lore": "Hufflepuff's Butter Clams", "desc": "北寄貝厚切，用蒜蓉牛油慢慢燒，貝邊微卷就離火。入口先是牛油蒜香，然後是北寄貝的爽滑與淡淡甘味。", "img": "images/surfclam.jpg", "credit": {"author": "Daderot", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_littleneck_clams_-_Cambridge,_MA.jpg"}}, {"id": "prawn", "section": "s2", "badge": "招牌 SIGNATURE", "zh": "金沙鹹蛋黃珍寶黑虎蝦", "en": "Salted Egg Yolk Tiger Prawns", "lore": "Dragon-Egg Prawns", "desc": "珍寶黑虎蝦先炸後炒，裹滿鹹蛋黃金沙，起鑊前撒少許辣椒碎。蝦殼香脆、蝦肉彈牙，鹹香留在指尖。", "img": "images/prawn.jpg", "credit": {"author": "Anagoria", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:20190908_130127_Shrimp_Dish_in_a_Restaurant_in_SheXian,_Hebei,_China_anagoria.jpg"}}, {"id": "steak", "section": "s3", "badge": "重頭戲 MAIN EVENT", "zh": "慢煮逆煎澳洲 M4 牛扒（2kg）", "en": "Reverse-Seared Australian M4 Steak · 2kg", "lore": "The Half-Giant's 2kg Steak", "desc": "原塊澳洲 M4 和牛低溫慢煮，再高溫逆煎封面上色，靜置後切厚件。外層焦香、裡面粉嫩，肉汁在切面慢慢滲出。", "img": "images/steak.jpg", "credit": {"author": "PattayaPatrol", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:DFC_6340_Juicy_medium-rare_steak_with_crispy_potato_cubes_scrambled_eggs_and_a_charred_tomato_-_a_hearty_Pattaya_breakfast_plate.jpg"}}, {"id": "porkneck", "section": "s3", "badge": "炭火 CHARCOAL", "zh": "泰式椒鹽爽口豬頸肉", "en": "Thai Salt & Pepper Grilled Pork Neck", "lore": "Thai-Charmed Pork Neck", "desc": "豬頸肉厚切，用泰式椒鹽醃透，炭火烤至油脂滴落、邊位焦脆。一咬爽脆，椒鹽香與油脂甘香同時爆開。", "img": "images/porkneck.jpg", "credit": {"author": "Peachyeung316", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_Pork_neck_meat_with_sweet_spicy_sauce.jpg"}}, {"id": "wings", "section": "s3", "badge": "人氣 FAVOURITE", "zh": "三色風味雞中翼", "en": "Three-Flavour Chicken Mid-Wings", "lore": "Three Broomsticks Wings", "desc": "雞中翼三種口味：蜜糖醬油、香辣孜然、香草檸檬。同一爐火烤出三種色，皮脆肉嫩，12 人各取所好。", "img": "images/wings.jpg", "credit": {"author": "Emilian Robert Vicol from Com. Balanesti, Romania", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Barbecue-Chicken-Wings_13264-480x360_(4791356615).jpg"}}, {"id": "sausage", "section": "s3", "badge": "炭火 CHARCOAL", "zh": "炭烤台灣墨魚汁香腸", "en": "Charcoal-Grilled Taiwanese Squid-Ink Sausage", "lore": "Sausage of the Dark Arts", "desc": "台灣香腸加入墨魚汁，烏黑油亮，炭烤後腸衣微裂。咬開先是海味，再來豬肉甜香與淡淡蒜味，配酒一流。", "img": "images/sausage.jpg", "credit": {"author": "bryan... from Taipei, Taiwan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%AB%98%E7%B2%B1%E9%A6%99%E8%85%B8,_%E5%A4%A7%E9%9A%B1%E9%85%92%E9%A3%9F,_%E5%8F%B0%E5%8C%97_(15580365865).jpg"}}, {"id": "meatballs", "section": "s4", "badge": "串燒 SKEWER", "zh": "精選雜錦丸", "en": "Assorted Meatball & Fishball Skewers", "lore": "Cauldron Balls", "desc": "牛丸、墨魚丸、貢丸等幾款串成雜錦，炭火慢烤至表面金黃。每串口感都不同，是爐邊最熱鬧的一味。", "img": "images/meatballs.jpg", "credit": {"author": "経済特区", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:%E7%82%AD%E7%81%AB%E7%84%BC%E3%81%8D%E9%B3%A5_%E4%B8%B2%E3%81%8B%E3%81%A9_%E6%96%B0%E5%AE%BF%E6%9C%AC%E5%BA%97_IMG_20220502_14.jpg"}}, {"id": "zucchini", "section": "s5", "badge": "田園 GARDEN", "zh": "香草海鹽炭烤翠玉瓜", "en": "Charcoal-Grilled Courgette with Herbs & Sea Salt", "lore": "Herbology Courgette", "desc": "翠玉瓜厚切，刷橄欖油、撒海鹽與乾香草，炭火烤至兩面出現格紋。外微焦、內多汁，清甜帶香草味，解膩最好。", "img": "images/zucchini.jpg", "credit": {"author": "Jeremy Keith", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_zucchini.jpg"}}, {"id": "enoki", "section": "s5", "badge": "田園 GARDEN", "zh": "蒜蓉牛油錫紙焗金菇", "en": "Foil-Baked Enoki with Garlic Butter", "lore": "Pensieve Enoki", "desc": "金菇鋪上蒜蓉牛油，用錫紙包好直入炭火，燜至軟身吸盡汁水。打開錫紙一刻香氣四散，條條入味。", "img": "images/enoki.jpg", "credit": {"author": "pelican from Tokyo, Japan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Saute_of_enokidake_mushrooms_(5273052177).jpg"}}, {"id": "pineapple", "section": "s5", "badge": "甜果 SWEET", "zh": "蜜糖燒菠蘿", "en": "Honey-Glazed Grilled Pineapple", "lore": "Honeydukes Pineapple", "desc": "菠蘿厚切，掃蜜糖後炭火慢燒，糖分焦化成薄脆糖衣。熱食酸甜多汁，是盛宴收尾的清口之選。", "img": "images/pineapple.jpg", "credit": {"author": "Zainakil", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Assorted_Indian_Barbecue.jpg"}}, {"id": "flatbread", "section": "s6", "badge": "主食 STAPLE", "zh": "黑松露野菌意式長薄餅", "en": "Black Truffle & Wild Mushroom Flatbread", "lore": "Chamber of Mushrooms", "desc": "長形薄餅底薄脆，鋪野菌、芝士與黑松露醬，出爐後再刨少許松露。菌香濃郁而不膩，切件分享最方便。", "img": "images/flatbread.jpg", "credit": {"author": "Jen Arrr", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Chorizo_Mushroom_flatbread_pizza_(7061998477).jpg"}}, {"id": "garlicbread", "section": "s6", "badge": "主食 STAPLE", "zh": "馬來西亞香脆法式蒜蓉包", "en": "Malaysian-Style Crispy Garlic Baguette", "lore": "Great Hall Baguette", "desc": "法包厚切，抹上蒜蓉牛油焗至金黃香脆。外脆內軟，蒜香夠而不搶，正好蘸盡滿桌燒烤的肉汁。", "img": "images/garlicbread.jpg", "credit": {"author": "4028mdk09", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Knoblauchbaguette_August_2012.JPG"}}]};
+const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-Up Bites", "rune": "✦"}, {"id": "s2", "zh": "鮮味海鮮四重奏", "en": "Seafood, Four Ways", "rune": "❖"}, {"id": "s3", "zh": "主廚肉食盛宴", "en": "The Meat Line-Up", "rune": "☽"}, {"id": "s4", "zh": "精選爆汁串燒", "en": "Skewer Corner", "rune": "✧"}, {"id": "s5", "zh": "田園時蔬與解膩燒果", "en": "Greens & Something Sweet", "rune": "❦"}, {"id": "s6", "zh": "主食", "en": "Bread & Carbs", "rune": "✷"}], "dishes": [{"id": "squid", "section": "s1", "badge": "招牌 SIGNATURE", "zh": "炭烤日本超巨大魷魚一夜干", "en": "Charcoal-Grilled Giant Squid, One-Night Dried", "lore": "The Giant Squid's Last Stand", "desc": "巨型魷魚用鹽水醃過，再一夜風乾，鮮味更濃。炭火直燒至外層微焦起泡，肉質依然彈牙，最香是薄翅邊位。", "img": "images/squid.jpg", "credit": {"author": "suri", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Ikayaki_(7629347178).jpg"}, "macros": {"kcal": 165, "p": 21.6, "f": 6.1, "c": 4.3, "note": "一夜干 + 炭烤失水約 28%", "yield": 72, "check_kcal": 158.5}}, {"id": "mirin", "section": "s1", "badge": "開場 OPENER", "zh": "炙燒日式味醂魚乾", "en": "Mirin-Glazed Seared Fish Fillet", "lore": "Golden Snitch Glaze", "desc": "味醂、醬油、糖慢火收成亮汁，刷上風乾魚身後猛火炙燒。糖分焦化成琥珀色脆邊，甜鹹交錯，超適合佐酒。", "img": "images/mirin.jpg", "credit": {"author": "Totti", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Salmon_Saikyo-Yaki.jpg"}, "macros": {"kcal": 136, "p": 18.0, "f": 0.7, "c": 10.7, "note": "味醂醬汁 + 炙燒失水", "yield": 88, "check_kcal": 121.1}}, {"id": "scallop", "section": "s2", "badge": "主廚 CHEF'S CHOICE", "zh": "雙色芝士焗元貝", "en": "Double-Cheese Baked Scallops", "lore": "Scallops from the Black Lake", "desc": "半殼元貝鋪上兩款芝士，焗至邊位金黃、中間半融。貝汁鎖在殼內，一挖就拉絲，鮮甜加奶香一次過。", "img": "images/scallop.jpg", "credit": {"author": "dbgg1979", "license": "CC BY", "url": "https://www.flickr.com/photos/11538141@N08/3493292719"}, "macros": {"kcal": 159, "p": 14.5, "f": 9.6, "c": 3.1, "note": "雙色芝士 + 牛油", "yield": 130, "check_kcal": 156.8}}, {"id": "razorclam", "section": "s2", "badge": "主廚 CHEF'S CHOICE", "zh": "金蒜牛油烤蟶子皇", "en": "Razor Clams with Crispy Garlic Butter", "lore": "Razor-Claw Clams", "desc": "蟶子皇開殼留肉，鋪上炸蒜與牛油，炭火快烤至殼邊冒泡。蒜香先到，蟶肉爽脆帶海水甜，火候差一分就老。", "img": "images/razorclam.jpg", "credit": {"author": "rjw1", "license": "CC BY-SA", "url": "https://www.flickr.com/photos/48524258@N00/2314626712"}, "macros": {"kcal": 164, "p": 13.6, "f": 9.6, "c": 5.6, "note": "炸蒜 + 牛油", "yield": 112, "check_kcal": 163.2}}, {"id": "surfclam", "section": "s2", "badge": "鮮味 FROM THE SEA", "zh": "香蒜牛油燒北寄貝", "en": "Garlic Butter Grilled Surf Clam", "lore": "Hufflepuff's Butter Clams", "desc": "北寄貝厚切，用蒜蓉牛油慢慢燒，貝邊微卷就離火。入口先是牛油蒜香，然後是北寄貝的爽滑與淡淡甘味。", "img": "images/surfclam.jpg", "credit": {"author": "Daderot", "license": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_littleneck_clams_-_Cambridge,_MA.jpg"}, "macros": {"kcal": 175, "p": 13.4, "f": 10.8, "c": 6.0, "note": "蒜蓉牛油", "yield": 115, "check_kcal": 174.8}}, {"id": "prawn", "section": "s2", "badge": "招牌 SIGNATURE", "zh": "金沙鹹蛋黃珍寶黑虎蝦", "en": "Salted Egg Yolk Tiger Prawns", "lore": "Dragon-Egg Prawns", "desc": "珍寶黑虎蝦先炸後炒，裹滿鹹蛋黃金沙，起鑊前撒少許辣椒碎。蝦殼香脆、蝦肉彈牙，鹹香留在指尖。", "img": "images/prawn.jpg", "credit": {"author": "Anagoria", "license": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:20190908_130127_Shrimp_Dish_in_a_Restaurant_in_SheXian,_Hebei,_China_anagoria.jpg"}, "macros": {"kcal": 177, "p": 18.5, "f": 10.0, "c": 3.3, "note": "鹹蛋黃 + 炸油", "yield": 120, "check_kcal": 177.2}}, {"id": "steak", "section": "s3", "badge": "重頭戲 MAIN EVENT", "zh": "慢煮逆煎澳洲 M4 牛扒（2kg）", "en": "Reverse-Seared Australian M4 Steak · 2kg", "lore": "The Half-Giant's 2kg Steak", "desc": "原塊澳洲 M4 和牛低溫慢煮，再高溫逆煎封面上色，靜置後切厚件。外層焦香、裡面粉嫩，肉汁在切面慢慢滲出。", "img": "images/steak.jpg", "credit": {"author": "PattayaPatrol", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:DFC_6340_Juicy_medium-rare_steak_with_crispy_potato_cubes_scrambled_eggs_and_a_charred_tomato_-_a_hearty_Pattaya_breakfast_plate.jpg"}, "macros": {"kcal": 332, "p": 24.0, "f": 26.2, "c": 0.3, "note": "慢煮+逆煎失水約 22%", "yield": 78, "check_kcal": 333.0}}, {"id": "porkneck", "section": "s3", "badge": "炭火 CHARCOAL", "zh": "泰式椒鹽爽口豬頸肉", "en": "Thai Salt & Pepper Grilled Pork Neck", "lore": "Thai-Charmed Pork Neck", "desc": "豬頸肉厚切，用泰式椒鹽醃透，炭火烤至油脂滴落、邊位焦脆。一咬爽脆，椒鹽香與油脂甘香同時爆開。", "img": "images/porkneck.jpg", "credit": {"author": "Peachyeung316", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_Pork_neck_meat_with_sweet_spicy_sauce.jpg"}, "macros": {"kcal": 330, "p": 23.0, "f": 26.0, "c": 1.3, "note": "直接採用 HK CFS『泰式烤豬頸肉』數據", "yield": 100, "check_kcal": 331.2}}, {"id": "wings", "section": "s3", "badge": "人氣 FAVOURITE", "zh": "三色風味雞中翼", "en": "Three-Flavour Chicken Mid-Wings", "lore": "Three Broomsticks Wings", "desc": "雞中翼三種口味：蜜糖醬油、香辣孜然、香草檸檬。同一爐火烤出三種色，皮脆肉嫩，12 人各取所好。", "img": "images/wings.jpg", "credit": {"author": "Emilian Robert Vicol from Com. Balanesti, Romania", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Barbecue-Chicken-Wings_13264-480x360_(4791356615).jpg"}, "macros": {"kcal": 240, "p": 20.3, "f": 14.6, "c": 5.8, "note": "蜜糖醬油 + 烤失水", "yield": 88, "check_kcal": 235.8}}, {"id": "sausage", "section": "s3", "badge": "炭火 CHARCOAL", "zh": "炭烤台灣墨魚汁香腸", "en": "Charcoal-Grilled Taiwanese Squid-Ink Sausage", "lore": "Sausage of the Dark Arts", "desc": "台灣香腸加入墨魚汁，烏黑油亮，炭烤後腸衣微裂。咬開先是海味，再來豬肉甜香與淡淡蒜味，配酒一流。", "img": "images/sausage.jpg", "credit": {"author": "bryan... from Taipei, Taiwan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%AB%98%E7%B2%B1%E9%A6%99%E8%85%B8,_%E5%A4%A7%E9%9A%B1%E9%85%92%E9%A3%9F,_%E5%8F%B0%E5%8C%97_(15580365865).jpg"}, "macros": {"kcal": 402, "p": 19.3, "f": 29.9, "c": 14.0, "note": "台灣香腸 + 炭烤失水", "yield": 88, "check_kcal": 402.3}}, {"id": "meatballs", "section": "s4", "badge": "串燒 SKEWER", "zh": "精選雜錦丸", "en": "Assorted Meatball & Fishball Skewers", "lore": "Cauldron Balls", "desc": "牛丸、墨魚丸、貢丸等幾款串成雜錦，炭火慢烤至表面金黃。每串口感都不同，是爐邊最熱鬧的一味。", "img": "images/meatballs.jpg", "credit": {"author": "経済特区", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:%E7%82%AD%E7%81%AB%E7%84%BC%E3%81%8D%E9%B3%A5_%E4%B8%B2%E3%81%8B%E3%81%A9_%E6%96%B0%E5%AE%BF%E6%9C%AC%E5%BA%97_IMG_20220502_14.jpg"}, "macros": {"kcal": 178, "p": 12.8, "f": 10.6, "c": 8.5, "note": "牛丸/魚蛋/花枝丸雜錦 + 烤失水", "yield": 90, "check_kcal": 180.6}}, {"id": "zucchini", "section": "s5", "badge": "田園 GARDEN", "zh": "香草海鹽炭烤翠玉瓜", "en": "Charcoal-Grilled Courgette with Herbs & Sea Salt", "lore": "Herbology Courgette", "desc": "翠玉瓜厚切，刷橄欖油、撒海鹽與乾香草，炭火烤至兩面出現格紋。外微焦、內多汁，清甜帶香草味，解膩最好。", "img": "images/zucchini.jpg", "credit": {"author": "Jeremy Keith", "license": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Grilled_zucchini.jpg"}, "macros": {"kcal": 66, "p": 1.3, "f": 5.8, "c": 3.4, "note": "橄欖油 + 烤失水", "yield": 92, "check_kcal": 71.0}}, {"id": "enoki", "section": "s5", "badge": "田園 GARDEN", "zh": "蒜蓉牛油錫紙焗金菇", "en": "Foil-Baked Enoki with Garlic Butter", "lore": "Pensieve Enoki", "desc": "金菇鋪上蒜蓉牛油，用錫紙包好直入炭火，燜至軟身吸盡汁水。打開錫紙一刻香氣四散，條條入味。", "img": "images/enoki.jpg", "credit": {"author": "pelican from Tokyo, Japan", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Saute_of_enokidake_mushrooms_(5273052177).jpg"}, "macros": {"kcal": 122, "p": 3.2, "f": 8.9, "c": 10.0, "note": "蒜蓉牛油", "yield": 95, "check_kcal": 132.9}}, {"id": "pineapple", "section": "s5", "badge": "甜果 SWEET", "zh": "蜜糖燒菠蘿", "en": "Honey-Glazed Grilled Pineapple", "lore": "Honeydukes Pineapple", "desc": "菠蘿厚切，掃蜜糖後炭火慢燒，糖分焦化成薄脆糖衣。熱食酸甜多汁，是盛宴收尾的清口之選。", "img": "images/pineapple.jpg", "credit": {"author": "Zainakil", "license": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Assorted_Indian_Barbecue.jpg"}, "macros": {"kcal": 87, "p": 0.7, "f": 0.1, "c": 23.2, "note": "蜜糖 + 烤失水", "yield": 85, "check_kcal": 96.5}}, {"id": "flatbread", "section": "s6", "badge": "主食 STAPLE", "zh": "黑松露野菌意式長薄餅", "en": "Black Truffle & Wild Mushroom Flatbread", "lore": "Chamber of Mushrooms", "desc": "長形薄餅底薄脆，鋪野菌、芝士與黑松露醬，出爐後再刨少許松露。菌香濃郁而不膩，切件分享最方便。", "img": "images/flatbread.jpg", "credit": {"author": "Jen Arrr", "license": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Chorizo_Mushroom_flatbread_pizza_(7061998477).jpg"}, "macros": {"kcal": 324, "p": 11.8, "f": 7.1, "c": 51.9, "note": "麵團 100g 粉 + 水 60g，焗後失水", "yield": 150, "check_kcal": 318.7}}, {"id": "garlicbread", "section": "s6", "badge": "主食 STAPLE", "zh": "馬來西亞香脆法式蒜蓉包", "en": "Malaysian-Style Crispy Garlic Baguette", "lore": "Great Hall Baguette", "desc": "法包厚切，抹上蒜蓉牛油焗至金黃香脆。外脆內軟，蒜香夠而不搶，正好蘸盡滿桌燒烤的肉汁。", "img": "images/garlicbread.jpg", "credit": {"author": "4028mdk09", "license": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Knoblauchbaguette_August_2012.JPG"}, "macros": {"kcal": 330, "p": 10.0, "f": 11.1, "c": 48.1, "note": "蒜蓉牛油 + 焗", "yield": 110, "check_kcal": 332.3}}]};
 </script>
 <script>
 (function () {
@@ -891,6 +965,9 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
       FX.burst(r.left + r.width / 2, r.bottom, 10, 2.2);
     });
     tabsEl.prepend(t);
+    const m = document.createElement('a');
+    m.className = 'tab'; m.href = '#macros'; m.textContent = '營養計算'; m.dataset.sec = 'macros';
+    tabsEl.insertBefore(m, t.nextSibling);
   })();
   SITE.sections.forEach((sec, si) => {
     const items = dishes.filter(d => d.section === sec.id);
@@ -934,6 +1011,12 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
           '<div class="zh">' + d.zh + '</div>' +
           '<div class="en">' + d.en + '</div>' +
           '<div class="lore">' + d.lore + '</div>' +
+          (d.macros ? '<div class="macros">' +
+            '<span class="mchip"><b>' + d.macros.kcal + '</b> kcal</span>' +
+            '<span class="mchip">P <b>' + d.macros.p + '</b>g</span>' +
+            '<span class="mchip">F <b>' + d.macros.f + '</b>g</span>' +
+            '<span class="mchip">C <b>' + d.macros.c + '</b>g</span>' +
+            '<span class="mchip">/100g</span></div>' : '') +
           '<div class="more">查看 · View →</div>' +
         '</div>';
       card.addEventListener('click', () => {
@@ -1004,6 +1087,20 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
     mLore.textContent = d.lore;
     mDesc.textContent = d.desc;
     mKicker.textContent = sec.zh + ' · ' + (currentIdx + 1) + ' / ' + dishes.length;
+    const mm = document.getElementById('m-macros');
+    if (mm) {
+      if (d.macros) {
+        mm.style.display = '';
+        mm.innerHTML =
+          '<div class="mm"><b>' + d.macros.kcal + '</b><span>kcal</span></div>' +
+          '<div class="mm"><b>' + d.macros.p + 'g</b><span>Protein</span></div>' +
+          '<div class="mm"><b>' + d.macros.f + 'g</b><span>Fat</span></div>' +
+          '<div class="mm"><b>' + d.macros.c + 'g</b><span>Carbs</span></div>' +
+          '<p class="modal-note">每 100 g 估算（' + (d.macros.note || '典型配方') + '）</p>';
+      } else {
+        mm.style.display = 'none';
+      }
+    }
     mCredit.innerHTML = 'Photo: ' + d.credit.author + ' · ' + d.credit.license +
       ' · <a href="' + d.credit.url + '" target="_blank" rel="noopener">Wikimedia Commons</a>';
     // restart the "spellbook opens" animation on each dish change
@@ -1212,7 +1309,7 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
     if (!el) {
       el = document.createElement('div');
       el.id = 'toast';
-      el.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:120;padding:10px 20px;border-radius:2px;' +
+      el.style.cssText = 'position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:120;padding:10px 20px;border-radius:2px;' +
         'border:1px solid rgba(212,175,55,.6);background:rgba(10,8,20,.92);color:#f7e7bd;font-family:var(--zh);font-size:13.5px;' +
         'letter-spacing:.08em;box-shadow:0 0 30px -10px rgba(212,175,55,.8);opacity:0;transition:opacity .3s;pointer-events:none';
       document.body.appendChild(el);
@@ -1253,6 +1350,119 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
       if (crest) crest.classList.add('lit');
     }
   } catch (e) {}
+
+
+  /* ---------------- macro lab (meal-prep calculator) ---------------- */
+  (function macroLab() {
+    const rowsEl = document.getElementById('macroRows');
+    if (!rowsEl) return;
+    const totalsEl = document.getElementById('macroTotals');
+    const state = {};
+    try { Object.assign(state, JSON.parse(localStorage.getItem('bbq_grams') || '{}')); } catch (e) {}
+    const list = dishes.filter(d => d.macros);
+
+    rowsEl.innerHTML = list.map(d =>
+      '<label class="mrow">' +
+        '<div class="mname">' + d.zh + '<small>' + d.en + '</small></div>' +
+        '<div class="mper"><b>' + d.macros.kcal + '</b> kcal · P <b>' + d.macros.p + '</b> · F <b>' + d.macros.f + '</b> · C <b>' + d.macros.c + '</b></div>' +
+        '<div class="mgram"><input type="number" min="0" max="2000" step="10" inputmode="numeric" data-id="' + d.id + '" placeholder="0" aria-label="' + d.zh + ' grams"><button type="button" class="mquick" data-id="' + d.id + '">+100g</button></div>' +
+      '</label>'
+    ).join('');
+
+    rowsEl.querySelectorAll('input').forEach(inp => {
+      const id = inp.dataset.id;
+      if (state[id]) inp.value = state[id];
+      inp.addEventListener('input', () => {
+        state[id] = Math.max(0, Number(inp.value) || 0);
+        try { localStorage.setItem('bbq_grams', JSON.stringify(state)); } catch (e) {}
+        update();
+      });
+    });
+
+    function calc() {
+      let g = 0, kcal = 0, p = 0, f = 0, c = 0;
+      list.forEach(d => {
+        const grams = Number(state[d.id]) || 0;
+        if (!grams) return;
+        g += grams;
+        kcal += d.macros.kcal * grams / 100;
+        p += d.macros.p * grams / 100;
+        f += d.macros.f * grams / 100;
+        c += d.macros.c * grams / 100;
+      });
+      return { g: Math.round(g), kcal: Math.round(kcal), p: Math.round(p * 10) / 10, f: Math.round(f * 10) / 10, c: Math.round(c * 10) / 10 };
+    }
+
+    function update() {
+      const t = calc();
+      totalsEl.innerHTML =
+        '<div class="mt"><b>' + t.kcal + '</b><span>kcal</span></div>' +
+        '<div class="mt"><b>' + t.p + ' g</b><span>Protein</span></div>' +
+        '<div class="mt"><b>' + t.f + ' g</b><span>Fat</span></div>' +
+        '<div class="mt"><b>' + t.c + ' g</b><span>Carbs</span></div>';
+    }
+    update();
+
+    rowsEl.querySelectorAll('.mquick').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        state[id] = (Number(state[id]) || 0) + 100;
+        const inp = rowsEl.querySelector('input[data-id="' + id + '"]');
+        if (inp) inp.value = state[id];
+        try { localStorage.setItem('bbq_grams', JSON.stringify(state)); } catch (e) {}
+        update();
+      });
+    });
+
+    const copyBtn = document.getElementById('macroCopy');
+    if (copyBtn) copyBtn.addEventListener('click', async () => {
+      const t = calc();
+      const lines = ['The Wizarding Feast — 宏量營養小計'];
+      list.forEach(d => {
+        const grams = Number(state[d.id]) || 0;
+        if (!grams) return;
+        const k = d.macros;
+        lines.push(d.zh + ' ' + grams + 'g → ' + Math.round(k.kcal * grams / 100) + ' kcal · P ' +
+          (Math.round(k.p * grams / 10) / 10) + ' · F ' + (Math.round(k.f * grams / 10) / 10) + ' · C ' + (Math.round(k.c * grams / 10) / 10));
+      });
+      lines.push('合計 ' + t.kcal + ' kcal · P ' + t.p + 'g · F ' + t.f + 'g · C ' + t.c + 'g（' + t.g + 'g）');
+      const text = lines.join('\n');
+      try { await navigator.clipboard.writeText(text); toast('已複製小計 · Copied'); }
+      catch (e) { toast('Copy 唔到，請手動選取'); }
+    });
+
+    const clearBtn = document.getElementById('macroClear');
+    if (clearBtn) clearBtn.addEventListener('click', () => {
+      Object.keys(state).forEach(k => delete state[k]);
+      rowsEl.querySelectorAll('input').forEach(i => { i.value = ''; });
+      try { localStorage.removeItem('bbq_grams'); } catch (e) {}
+      update();
+      toast('已清除 · Cleared');
+    });
+
+    const autoBtn = document.getElementById('macroAuto');
+    if (autoBtn) autoBtn.addEventListener('click', () => {
+      // greedy: highest protein per gram first, cap 250 g per dish, until 120 g protein
+      const sorted = list.slice().sort((a, b) => (b.macros.p / b.macros.kcal) - (a.macros.p / a.macros.kcal));
+      Object.keys(state).forEach(k => delete state[k]);
+      let target = 120, used = 0;
+      for (const d of sorted) {
+        if (used >= target) break;
+        const need = target - used;
+        const grams = Math.min(250, Math.ceil(need / d.macros.p * 100 / 10) * 10);
+        state[d.id] = grams;
+        used += d.macros.p * grams / 100;
+      }
+      rowsEl.querySelectorAll('input').forEach(i => { i.value = state[i.dataset.id] || ''; });
+      try { localStorage.setItem('bbq_grams', JSON.stringify(state)); } catch (e) {}
+      update();
+      toast('已自動配成 ~120 g 蛋白 · Filled');
+      if (!reduce) {
+        const r = autoBtn.getBoundingClientRect();
+        FX.burst(r.left + r.width / 2, r.top, 18, 3.2);
+      }
+    });
+  })();
 
   /* ---------------- house themes ---------------- */
   const houses = document.getElementById('houses');
