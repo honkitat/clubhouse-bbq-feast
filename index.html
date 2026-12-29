@@ -1313,11 +1313,12 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
       { id: 'huffle', name: 'Hufflepuff', zh: '赫夫帕夫', sigil: crest('H') }
     ];
     const NAMES = ['Chloe', 'Joe', 'Benny', 'Sylvia', 'Hero', 'Cabo', 'Panda', 'Ash', 'Max', 'Rex', 'VY', 'Focus'];
+    const APART = ['Chloe', 'VY', 'Cabo', 'Ash'];
     const DEFAULT = {
-      gryff: ['Joe', 'Hero', 'Rex'],
-      slyth: ['Chloe', 'VY', 'Max'],
-      raven: ['Sylvia', 'Ash', 'Focus'],
-      huffle: ['Benny', 'Cabo', 'Panda']
+      gryff: ['Chloe', 'Joe', 'Hero'],
+      slyth: ['VY', 'Max', 'Rex'],
+      raven: ['Ash', 'Sylvia', 'Focus'],
+      huffle: ['Cabo', 'Benny', 'Panda']
     };
     let assign = JSON.parse(JSON.stringify(DEFAULT));
 
@@ -1338,13 +1339,16 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
     render(false);
 
     function shuffleBalanced() {
-      const pool = NAMES.slice();
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
+      const ids = HOUSES.map(h => h.id);
+      const order = ids.slice().sort(() => Math.random() - 0.5);
       const out = {};
-      HOUSES.forEach((h, i) => { out[h.id] = pool.slice(i * 3, i * 3 + 3); });
+      ids.forEach(id => { out[id] = []; });
+      // Chloe, VY, Cabo, Ash must land in four different houses
+      APART.forEach((name, i) => out[order[i]].push(name));
+      const rest = NAMES.filter(n => !APART.includes(n)).sort(() => Math.random() - 0.5);
+      let k = 0;
+      order.forEach(id => { while (out[id].length < 3) out[id].push(rest[k++]); });
+      ids.forEach(id => out[id].sort(() => Math.random() - 0.5));
       return out;
     }
 
@@ -1561,13 +1565,12 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
       { id: 'raven', name: 'Ravenclaw', zh: '雷文克勞' },
       { id: 'huffle', name: 'Hufflepuff', zh: '赫夫帕夫' }
     ];
-    const FALLBACK = { gryff: ['Joe', 'Hero', 'Rex'], slyth: ['Chloe', 'VY', 'Max'], raven: ['Sylvia', 'Ash', 'Focus'], huffle: ['Benny', 'Cabo', 'Panda'] };
+    const FALLBACK = { gryff: ['Chloe', 'Joe', 'Hero'], slyth: ['VY', 'Max', 'Rex'], raven: ['Ash', 'Sylvia', 'Focus'], huffle: ['Cabo', 'Benny', 'Panda'] };
 
     const DRINKS = [
-      ['啤酒 Beer 330ml', 142], ['生啤 Draft beer 500ml', 215], ['紅酒 Red wine 150ml', 128],
-      ['白酒 White wine 150ml', 123], ['香檳 Champagne 125ml', 100], ['清酒 Sake 100ml', 134],
-      ['梅酒 Umeshu 60ml', 114], ['威士忌 Whisky 30ml', 75], ['Highball 350ml', 120],
-      ['Gin & Tonic 250ml', 175], ['燒酒 Soju 360ml', 396], ['Mojito 200ml', 170]
+      ['水 Water 330ml', 0],
+      ['Don Julio 1942 Tequila 30ml', 65],
+      ['Vodka 30ml', 68]
     ];
 
     function roster() {
