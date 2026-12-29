@@ -464,6 +464,51 @@ kbd{font-family:var(--caps); font-size:11px; padding:1px 6px; border:1px solid r
   .modal-macros{grid-template-columns:repeat(2,1fr)}
 }
 
+
+/* ---------- house cup ---------- */
+.cup-wrap{max-width:920px; margin:0 auto}
+.cup-logger{display:grid; grid-template-columns:1fr 1fr 150px auto; gap:12px; align-items:end;
+  padding:16px; border:1px solid rgba(212,175,55,.28); border-radius:3px; background:rgba(12,10,22,.55)}
+.cup-field{display:flex; flex-direction:column; gap:6px}
+.cup-field span{font-family:var(--caps); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#b6a887}
+.cup-field select{min-width:0}
+.cup-field select,.cup-field input{padding:10px 12px; border:1px solid rgba(212,175,55,.35); border-radius:2px;
+  background:rgba(0,0,0,.45); color:#f5e8c4; font-family:var(--zh); font-size:14px; outline:none}
+.cup-field select:focus,.cup-field input:focus{border-color:rgba(255,220,130,.9)}
+.cup-logger .hero-cta{margin:0; padding:12px 22px; font-size:13px}
+.cup-board{display:grid; gap:12px; margin-top:22px}
+.cup-row{display:grid; grid-template-columns:160px 1fr 130px; gap:12px; align-items:center; padding:12px 14px;
+  border:1px solid rgba(212,175,55,.2); border-radius:3px; background:rgba(10,8,20,.55)}
+.cup-row .cname{display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:15px; color:#fdf3d8}
+.house-dot{width:9px; height:9px; border-radius:50%; flex:0 0 auto; background:var(--hc2, #d4af37); box-shadow:0 0 10px var(--hc2, #d4af37)}
+.cup-row[data-h="gryff"]{--hc2:#d3a625}
+.cup-row[data-h="slyth"]{--hc2:#7fc79a}
+.cup-row[data-h="raven"]{--hc2:#87a9dd}
+.cup-row[data-h="huffle"]{--hc2:#e8c34a}
+.cup-row .cname small{display:block; font-family:var(--caps); font-size:9.5px; letter-spacing:.14em; color:#cbb994}
+.cup-bar{height:14px; border-radius:7px; background:rgba(255,255,255,.06); overflow:hidden}
+.cup-bar i{display:block; height:100%; width:0; border-radius:7px; transition:width .8s cubic-bezier(.2,.8,.3,1);}
+.cup-row[data-h="gryff"] .cup-bar i{background:linear-gradient(90deg,#8e1a1a,#d3a625)}
+.cup-row[data-h="slyth"] .cup-bar i{background:linear-gradient(90deg,#124029,#7fc79a)}
+.cup-row[data-h="raven"] .cup-bar i{background:linear-gradient(90deg,#1b2f57,#87a9dd)}
+.cup-row[data-h="huffle"] .cup-bar i{background:linear-gradient(90deg,#6a5410,#e8c34a)}
+.cup-score{text-align:right; font-family:var(--caps); font-size:13px; color:#d9c9a0}
+.cup-score b{display:block; font-size:19px; color:#fbeec4}
+.cup-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px}
+.cup-actions .hero-cta{margin:0; font-size:12.5px; padding:10px 20px}
+.cup-feed{margin-top:20px; max-height:220px; overflow:auto}
+.cup-feed .fitem{display:flex; justify-content:space-between; gap:10px; padding:8px 12px; font-size:12.5px;
+  font-family:var(--zh); color:#cfc0a0; border-bottom:1px solid rgba(212,175,55,.12)}
+.cup-feed .fitem b{color:#f3e2b6}
+.fdel{background:none; border:1px solid rgba(212,175,55,.25); color:#c9b88f; width:22px; height:22px; border-radius:50%; font-size:10px; cursor:pointer; line-height:1}
+.fdel:hover{background:rgba(212,175,55,.2); color:#fff}
+@media (max-width:760px){
+  .cup-logger{grid-template-columns:1fr 1fr; }
+  .cup-logger .hero-cta{grid-column:1 / -1}
+  .cup-row{grid-template-columns:1fr 120px; grid-template-areas:"name score" "bar bar"; row-gap:6px}
+  .cup-row .cname{grid-area:name} .cup-score{grid-area:score} .cup-bar{grid-area:bar}
+}
+
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important; transition:none !important}
   .reveal{opacity:1; transform:none}
@@ -574,6 +619,36 @@ kbd{font-family:var(--caps); font-size:11px; padding:1px 6px; border:1px solid r
     </div>
     <div class="house-grid" id="houseGrid"></div>
     <div class="sort-actions"><button id="sortBtn" class="hero-cta" type="button">重新分院 · Re-sort</button></div>
+  </section>
+
+  <section class="section" id="housecup">
+    <div class="sec-head reveal">
+      <div class="sec-rune"><span>♛</span></div>
+      <h2>學院盃 · House Cup</h2>
+      <p class="sub">Log food &amp; drinks — 10 kcal = 1 point</p>
+      <div class="rule"></div>
+    </div>
+    <div class="cup-wrap">
+      <div class="cup-logger">
+        <label class="cup-field"><span>巫師 Wizard</span>
+          <select id="cupMember"></select>
+        </label>
+        <label class="cup-field"><span>項目 Item</span>
+          <select id="cupItem"></select>
+        </label>
+        <label class="cup-field"><span id="cupQtyLabel">份量 Grams</span>
+          <input id="cupQty" type="number" min="0" step="10" value="100" inputmode="numeric">
+        </label>
+        <button class="hero-cta" id="cupAdd" type="button">記錄 · Log</button>
+      </div>
+      <div class="cup-board" id="cupBoard"></div>
+      <div class="cup-actions">
+        <button class="hero-cta ghost" id="cupUndo" type="button">復原上一項 · Undo</button>
+        <button class="hero-cta ghost" id="cupReset" type="button">清空 · Reset</button>
+      </div>
+      <div class="cup-feed" id="cupFeed"></div>
+      <p class="macro-note">分數＝已記錄嘅卡路里（10 kcal = 1 pt）。記錄只儲存喺呢部裝置（localStorage），唔會同步去其他人手機。酒精 kcal 按常見份量估算。</p>
+    </div>
   </section>
 
   <section class="section" id="macros">
@@ -968,6 +1043,9 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
     const m = document.createElement('a');
     m.className = 'tab'; m.href = '#macros'; m.textContent = '營養計算'; m.dataset.sec = 'macros';
     tabsEl.insertBefore(m, t.nextSibling);
+    const c = document.createElement('a');
+    c.className = 'tab'; c.href = '#housecup'; c.textContent = '學院盃'; c.dataset.sec = 'housecup';
+    tabsEl.insertBefore(c, m.nextSibling);
   })();
   SITE.sections.forEach((sec, si) => {
     const items = dishes.filter(d => d.section === sec.id);
@@ -1279,6 +1357,7 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
       setTimeout(() => {
         assign = shuffleBalanced();
         render(true);
+        if (window.__cupRoster) window.__cupRoster();
         const g = grid.getBoundingClientRect();
         FX.burst(window.innerWidth / 2, g.top + 80, 26, 4.0);
       }, 850);
@@ -1461,6 +1540,132 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
         const r = autoBtn.getBoundingClientRect();
         FX.burst(r.left + r.width / 2, r.top, 18, 3.2);
       }
+    });
+  })();
+
+
+  /* ---------------- house cup (food + drinks logger) ---------------- */
+  (function houseCup() {
+    const board = document.getElementById('cupBoard');
+    if (!board) return;
+    const memberSel = document.getElementById('cupMember');
+    const itemSel = document.getElementById('cupItem');
+    const qty = document.getElementById('cupQty');
+    const qtyLabel = document.getElementById('cupQtyLabel');
+    const addBtn = document.getElementById('cupAdd');
+    const feed = document.getElementById('cupFeed');
+
+    const HOUSES = [
+      { id: 'gryff', name: 'Gryffindor', zh: '葛來分多' },
+      { id: 'slyth', name: 'Slytherin', zh: '史萊哲林' },
+      { id: 'raven', name: 'Ravenclaw', zh: '雷文克勞' },
+      { id: 'huffle', name: 'Hufflepuff', zh: '赫夫帕夫' }
+    ];
+    const FALLBACK = { gryff: ['Joe', 'Hero', 'Rex'], slyth: ['Chloe', 'VY', 'Max'], raven: ['Sylvia', 'Ash', 'Focus'], huffle: ['Benny', 'Cabo', 'Panda'] };
+
+    const DRINKS = [
+      ['啤酒 Beer 330ml', 142], ['生啤 Draft beer 500ml', 215], ['紅酒 Red wine 150ml', 128],
+      ['白酒 White wine 150ml', 123], ['香檳 Champagne 125ml', 100], ['清酒 Sake 100ml', 134],
+      ['梅酒 Umeshu 60ml', 114], ['威士忌 Whisky 30ml', 75], ['Highball 350ml', 120],
+      ['Gin & Tonic 250ml', 175], ['燒酒 Soju 360ml', 396], ['Mojito 200ml', 170]
+    ];
+
+    function roster() {
+      const grid = document.getElementById('houseGrid');
+      const out = [];
+      if (grid) {
+        grid.querySelectorAll('.house-panel').forEach(p => {
+          p.querySelectorAll('.guest').forEach(g => out.push({ name: g.textContent.trim(), house: p.dataset.h }));
+        });
+      }
+      if (!out.length) {
+        Object.entries(FALLBACK).forEach(([h, names]) => names.forEach(n => out.push({ name: n, house: h })));
+      }
+      return out;
+    }
+
+    let people = roster();
+    function fillMembers() {
+      people = roster();
+      const cur = memberSel.value;
+      memberSel.innerHTML = people.map(p => '<option value="' + p.name + '">' + p.name + ' · ' + p.house.replace(/^./, c => c.toUpperCase()) + '</option>').join('');
+      if (cur) memberSel.value = cur;
+    }
+    fillMembers();
+    window.__cupRoster = fillMembers;
+
+    // items: dishes + drinks
+    const dishOpts = dishes.filter(d => d.macros).map(d => '<option value="d:' + d.id + '">' + d.zh + ' · ' + d.macros.kcal + ' kcal/100g</option>').join('');
+    const drinkOpts = DRINKS.map((d, i) => '<option value="k:' + i + '">' + d[0] + ' · ' + d[1] + ' kcal</option>').join('');
+    itemSel.innerHTML = '<optgroup label="菜式 Dishes">' + dishOpts + '</optgroup><optgroup label="酒水 Drinks">' + drinkOpts + '</optgroup>';
+
+    function isDrink() { return itemSel.value.startsWith('k:'); }
+    itemSel.addEventListener('change', () => {
+      if (isDrink()) { qtyLabel.textContent = '份數 Servings'; qty.value = 1; qty.step = 1; }
+      else { qtyLabel.textContent = '份量 Grams'; qty.value = 100; qty.step = 10; }
+    });
+
+    let entries = [];
+    try { entries = JSON.parse(localStorage.getItem('bbq_cup') || '[]'); } catch (e) { entries = []; }
+    function save() { try { localStorage.setItem('bbq_cup', JSON.stringify(entries)); } catch (e) {} }
+
+    function render() {
+      const totals = { gryff: 0, slyth: 0, raven: 0, huffle: 0 };
+      const counts = { gryff: 0, slyth: 0, raven: 0, huffle: 0 };
+      entries.forEach(e => { if (e.house in totals) { totals[e.house] += e.kcal; counts[e.house]++; } });
+      const max = Math.max(1, ...Object.values(totals));
+      board.innerHTML = HOUSES.map(h => {
+        const k = Math.round(totals[h.id]);
+        const pts = Math.round(k / 10);
+        return '<div class="cup-row" data-h="' + h.id + '">' +
+          '<div class="cname"><span class="house-dot"></span><span>' + h.name + '<small>' + h.zh + ' · ' + counts[h.id] + ' items</small></span></div>' +
+          '<div class="cup-bar"><i style="width:' + (k / max * 100).toFixed(1) + '%"></i></div>' +
+          '<div class="cup-score"><b>' + pts + ' pts</b>' + k + ' kcal</div>' +
+        '</div>';
+      }).join('');
+      feed.innerHTML = entries.slice(-12).reverse().map((e, i) => {
+        const idx = entries.length - 1 - i;
+        return '<div class="fitem"><span>' + e.name + ' — ' + e.label + '</span>' +
+          '<span style="display:flex;gap:10px;align-items:center"><b>' + Math.round(e.kcal) + ' kcal</b>' +
+          '<button class="fdel" data-i="' + idx + '" aria-label="刪除">✕</button></span></div>';
+      }).join('');
+      feed.querySelectorAll('.fdel').forEach(b => b.addEventListener('click', () => {
+        const i = Number(b.dataset.i);
+        if (i >= 0) { entries.splice(i, 1); save(); render(); }
+      }));
+    }
+    render();
+
+    addBtn.addEventListener('click', () => {
+      const person = people.find(p => p.name === memberSel.value) || people[0];
+      if (!person) return;
+      let kcal = 0, label = '';
+      const q = Math.max(0, Number(qty.value) || 0);
+      if (isDrink()) {
+        const idx = Number(itemSel.value.slice(2));
+        const d = DRINKS[idx];
+        kcal = d[1] * q; label = d[0] + (q !== 1 ? ' × ' + q : '');
+      } else {
+        const d = dishes.find(x => x.id === itemSel.value.slice(2));
+        if (!d || !d.macros) return;
+        kcal = d.macros.kcal * q / 100; label = d.zh + ' ' + q + 'g';
+      }
+      entries.push({ ts: Date.now(), name: person.name, house: person.house, label, kcal });
+      save(); render();
+      qty.value = isDrink() ? 1 : 100;
+      const r = addBtn.getBoundingClientRect();
+      FX.burst(r.left + r.width / 2, r.top + r.height / 2, 22, 3.6);
+      toast(person.name + ' +' + Math.round(kcal) + ' kcal');
+    });
+
+    document.getElementById('cupUndo').addEventListener('click', () => {
+      if (!entries.length) return toast('冇記錄 · Empty');
+      entries.pop(); save(); render(); toast('已復原 · Undone');
+    });
+    document.getElementById('cupReset').addEventListener('click', () => {
+      if (!entries.length) return;
+      if (!window.confirm('清空全部分數？Clear all logged items?')) return;
+      entries = []; save(); render(); toast('已清空 · Reset');
     });
   })();
 
