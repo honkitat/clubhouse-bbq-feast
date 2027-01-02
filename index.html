@@ -641,7 +641,7 @@ kbd{font-family:var(--caps); font-size:11px; padding:1px 6px; border:1px solid r
       <div class="rule"></div>
     </div>
     <div class="house-grid" id="houseGrid"></div>
-    <div class="sort-actions"><button id="sortBtn" class="hero-cta" type="button">重新分院 · Re-sort</button></div>
+    <div class="sort-actions"><button id="sortBtn" class="hero-cta" type="button">揭曉分院 · Reveal</button></div>
   </section>
 
   <section class="section" id="housecup">
@@ -763,7 +763,7 @@ kbd{font-family:var(--caps); font-size:11px; padding:1px 6px; border:1px solid r
     <li><b>Golden Snitch</b> — 撞到飛過嘅金球，隨機開一道菜</li>
     <li><b>Expecto Patronum</b> — 連點標題 5 下</li>
     <li><b>House Theme</b> — 頁尾揀學院換主色</li>
-    <li><b>分院帽</b> — 按「重新分院」再分 12 位巫師</li>
+    <li><b>分院帽</b> — 按「揭曉分院」再播一次分院動畫</li>
     <li><b>鍵盤</b> — <kbd>←</kbd> <kbd>→</kbd> 轉菜、<kbd>Esc</kbd> 關閉</li>
   </ul>
 </div>
@@ -1362,13 +1362,12 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
       { id: 'raven', name: 'Ravenclaw', zh: '雷文克勞', sigil: crest('R') },
       { id: 'huffle', name: 'Hufflepuff', zh: '赫夫帕夫', sigil: crest('H') }
     ];
-    const NAMES = ['Chloe', 'Joe', 'Benny', 'Sylvia', 'Hero', 'Cabo', 'Panda', 'Ash', 'Max', 'Rex', 'VY', 'Focus'];
-    const APART = ['Chloe', 'VY', 'Cabo', 'Ash'];
+    // Teams fixed by the host
     const DEFAULT = {
-      gryff: ['Chloe', 'Joe', 'Hero'],
-      slyth: ['VY', 'Max', 'Rex'],
-      raven: ['Ash', 'Sylvia', 'Focus'],
-      huffle: ['Cabo', 'Benny', 'Panda']
+      gryff: ['Hero', 'Sylvia', 'Joe'],
+      slyth: ['VY', 'Ash', 'Benny'],
+      raven: ['Cabo', 'Max', 'Chloe'],
+      huffle: ['Panda', 'Rex', 'Focus']
     };
     let assign = JSON.parse(JSON.stringify(DEFAULT));
 
@@ -1388,20 +1387,6 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
     }
     render(false);
 
-    function shuffleBalanced() {
-      const ids = HOUSES.map(h => h.id);
-      const order = ids.slice().sort(() => Math.random() - 0.5);
-      const out = {};
-      ids.forEach(id => { out[id] = []; });
-      // Chloe, VY, Cabo, Ash must land in four different houses
-      APART.forEach((name, i) => out[order[i]].push(name));
-      const rest = NAMES.filter(n => !APART.includes(n)).sort(() => Math.random() - 0.5);
-      let k = 0;
-      order.forEach(id => { while (out[id].length < 3) out[id].push(rest[k++]); });
-      ids.forEach(id => out[id].sort(() => Math.random() - 0.5));
-      return out;
-    }
-
     const btn = document.getElementById('sortBtn');
     if (btn) btn.addEventListener('click', () => {
       const chips = grid.querySelectorAll('.guest');
@@ -1409,7 +1394,7 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
       const r = btn.getBoundingClientRect();
       FX.burst(r.left + r.width / 2, r.top, 20, 3.4);
       setTimeout(() => {
-        assign = shuffleBalanced();
+        assign = JSON.parse(JSON.stringify(DEFAULT));
         render(true);
         if (window.__cupRoster) window.__cupRoster();
         const g = grid.getBoundingClientRect();
@@ -1615,7 +1600,7 @@ const SITE = {"sections": [{"id": "s1", "zh": "迎賓佐酒小食", "en": "Warm-
       { id: 'raven', name: 'Ravenclaw', zh: '雷文克勞' },
       { id: 'huffle', name: 'Hufflepuff', zh: '赫夫帕夫' }
     ];
-    const FALLBACK = { gryff: ['Chloe', 'Joe', 'Hero'], slyth: ['VY', 'Max', 'Rex'], raven: ['Ash', 'Sylvia', 'Focus'], huffle: ['Cabo', 'Benny', 'Panda'] };
+    const FALLBACK = { gryff: ['Hero', 'Sylvia', 'Joe'], slyth: ['VY', 'Ash', 'Benny'], raven: ['Cabo', 'Max', 'Chloe'], huffle: ['Panda', 'Rex', 'Focus'] };
 
     const DRINKS = [
       ['水 Water 330ml', 0],
